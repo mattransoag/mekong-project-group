@@ -283,3 +283,162 @@ function switchRole(role){let a;if(role==='admin')a=accounts.find(x=>x.user==='t
 if(saved&&accounts.some(a=>a.user===saved&&a.active)){const a=accounts.find(x=>x.user===saved);login(a.user,a.pass)}
 </script>
 </body></html>
+
+<style>
+
+/* VTT ERP IOC demo v2 — giao diện bổ sung */
+:root{--deep:#123447;--green:#087c68;--green2:#1aa98a;--amber:#eab858;--line:#dde6eb;--muted:#617381;--shadow:0 3px 15px rgba(18,52,71,.07)}
+body{background:#f3f6f8;color:#203643}.sidebar{background:linear-gradient(165deg,#112f42,#143d52 65%,#0d5960)}.sidebar .logo{color:#113449;border-radius:10px}.nav{gap:3px}.nav button{padding:10px 12px;border-radius:8px;font-size:.95rem}.nav button.active{color:#0c6155;box-shadow:inset 4px 0 #24ac90}.card{border-radius:12px}.main{max-width:1800px}.topbar h2{letter-spacing:-.035em}.alert{border-radius:8px}.vtt-hero{background:linear-gradient(120deg,#14394f,#087c68);color:#fff;border:0;padding:23px;margin-bottom:18px;border-radius:14px}.vtt-hero h3{font-size:1.45rem;margin:0 0 5px;color:#fff}.vtt-hero p{color:#dceae9;margin:0}.vtt-kpis{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:14px 0}.vtt-kpis .card{padding:15px}.vtt-kpis strong{font-size:1.65rem;color:var(--deep);display:block}.vtt-actions{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}.vtt-scroll{overflow-x:auto}.vtt-gantt{min-width:850px}.vtt-gantt td{vertical-align:middle}.vtt-track{height:24px;position:relative;background:repeating-linear-gradient(90deg,#eef3f5 0,#eef3f5 calc(8.33% - 1px),#dbe5e8 calc(8.33% - 1px),#dbe5e8 8.33%);border-radius:4px;overflow:hidden}.vtt-plan{position:absolute;height:18px;top:3px;background:#a9ded3;border-radius:4px;overflow:hidden}.vtt-complete{height:100%;background:#088573;display:block}.vtt-plan.red .vtt-complete{background:#c43b32}.vtt-plan.yellow .vtt-complete{background:#dea027}.vtt-plan.blue .vtt-complete{background:#2677ab}.vtt-dates{display:flex;justify-content:space-between;gap:10px;font-size:.75rem;color:var(--muted)}.vtt-card-list{display:grid;gap:10px}.vtt-card-list article{border:1px solid var(--line);padding:12px;border-radius:9px}.vtt-card-list p{margin:4px 0}.vtt-table{margin-top:12px}.vtt-table td{vertical-align:middle}.vtt-note{background:#f0f7f7;border-left:4px solid #168b79;padding:10px 12px;color:#315e62;border-radius:5px;margin:12px 0}.vtt-section{margin-bottom:16px}.vtt-kpis .card .muted{font-size:.85rem}.vtt-hero .btn.secondary{background:#fff;color:#10384a}.vtt-print{display:none}
+@media(max-width:760px){.vtt-kpis{grid-template-columns:repeat(2,minmax(0,1fr))}.vtt-kpis strong{font-size:1.35rem}.vtt-hero{padding:16px}.vtt-hero h3{font-size:1.22rem}.vtt-actions .btn{flex:1}.vtt-hero .row{align-items:flex-start}.vtt-hero .row .btn{width:auto}}
+@media print{body{background:#fff}.sidebar,.topbar,.alert,.footer,.toast,.modal-back,.vtt-actions,.view:not(#view-export){display:none!important}.main{padding:0}.layout{display:block}#view-export.active .vtt-print{display:block}#view-export.active{display:block}.vtt-print{font-size:20px;margin-bottom:12px}.table-wrap{overflow:visible}#view-export table{min-width:0;font-size:10px}.card{box-shadow:none;break-inside:avoid}}
+
+</style>
+<script>
+
+/* ERP/IOC V2: mô phỏng tại trình duyệt, không lưu hoặc truyền dữ liệu */
+(function(){
+'use strict';
+document.title='Công ty TNHH Vạn Trường Thịnh — ERP & IOC (Demo)';
+const mod={
+ gantt:['Biểu đồ Gantt','Tiến độ kế hoạch và thực hiện mẫu theo dự án.','📅'],
+ finance:['Tài chính & công nợ','Theo dõi kế hoạch tài chính mẫu, không phải chứng từ kế toán.','💰'],
+ hr:['Nhân sự & giao việc','Theo dõi phân công, công việc và KPI mẫu trong phạm vi quản lý.','👥'],
+ docs:['Hồ sơ điện tử','Danh mục hồ sơ và bản xem mẫu; chưa tích hợp kho tệp.','📂'],
+ approvals:['Trình duyệt & phê duyệt','Luồng đề xuất nội bộ mẫu từ công ty con đến quản trị tổng.','✅'],
+ export:['Báo cáo điều hành','Tổng hợp dữ liệu hiện tại, xuất CSV hoặc in PDF.','📑']
+};
+const nav=$('#mainNav');
+const footer=$('.main .footer');
+for(const [key,m] of Object.entries(mod)){
+ titles[key]=[m[0],m[1]];
+ const button=document.createElement('button');button.type='button';button.dataset.view=key;button.textContent=m[2]+' '+m[0];button.onclick=()=>showView(key);
+ const before=nav.querySelector('[data-view="'+({gantt:'progress',finance:'people',hr:'reports',docs:'reports',approvals:'tax',export:'tax'}[key])+'"]');nav.insertBefore(button,before);
+ const section=document.createElement('section');section.className='view';section.id='view-'+key;footer?footer.before(section):$('.main').append(section);
+}
+allowedViews.admin.push(...Object.keys(mod));allowedViews.manager.push(...Object.keys(mod));allowedViews.employee.push('gantt','docs','export');
+titles.dashboard=['Trung tâm điều hành IOC','Tổng quan hoạt động, tiến độ và các chỉ số điều hành trong phạm vi được giao.'];
+$('.sidebar .brand p').textContent='ERP • Trung tâm điều hành IOC';
+$('.eyebrow').textContent='VẠN TRƯỜNG THỊNH  /  ERP • IOC DEMO';
+$('[data-role-switch="admin"]').textContent='👑 Ban lãnh đạo';
+const hero=document.createElement('div');hero.id='vttIoc';$('#view-dashboard').prepend(hero);
+const refDate=new Date(2026,11,19);
+const fmt=n=>Number(n||0).toLocaleString('vi-VN',{maximumFractionDigits:2});
+const dateText=d=>d.toLocaleDateString('vi-VN');
+const money=n=>fmt(n)+' tỷ';
+const round=n=>Math.round(n*100)/100;
+const selectPS=()=>visibleProjects();
+const projectBy=id=>visibleProjects().find(p=>p.id===id);
+const empty=(n)=>'<tr><td colspan="'+n+'" class="muted">Chưa có dữ liệu trong phạm vi.</td></tr>';
+const head=(a)=>'<thead><tr>'+a.map(x=>'<th>'+esc(x)+'</th>').join('')+'</tr></thead>';
+const table=(h,r)=>'<div class="table-wrap vtt-table"><table>'+head(h)+'<tbody>'+(r||empty(h.length))+'</tbody></table></div>';
+const kpis=a=>'<div class="vtt-kpis">'+a.map(x=>'<div class="card"><span class="muted">'+esc(x[0])+'</span><strong>'+esc(x[1])+'</strong><span class="muted">'+esc(x[2]||'')+'</span></div>').join('')+'</div>';
+const btn=(action,label,id='',style='secondary')=>'<button type="button" class="btn '+style+' small" data-vtt="'+action+'" data-vtt-id="'+esc(id)+'">'+esc(label)+'</button>';
+const pLink=p=>'<a href="#" data-project="'+esc(p.id)+'"><strong>'+esc(p.id)+' · '+esc(p.name)+'</strong></a><br><span class="muted small">'+esc(comp(p.company).name)+'</span>';
+const note=t=>'<div class="vtt-note small">'+esc(t)+'</div>';
+const pOpts=()=>selectPS().map(p=>'<option value="'+esc(p.id)+'">'+esc(p.id+' · '+p.name)+'</option>').join('');
+const formField=(name,html)=>'<div class="field"><label>'+esc(name)+'</label>'+html+'</div>';
+const get=n=>$('#'+n).value;
+const financeData={};
+function fin(p){
+ if(!financeData[p.id]){
+  const b=Number(p.budget)||0,ratio=Number(p.progress)/100;
+  financeData[p.id]={revenue:round(b*ratio*.92),cost:round(b*ratio*.78),paid:round(b*ratio*.72),supplier:round(b*ratio*.62)};
+ }
+ return financeData[p.id];
+}
+function summary(ps){
+ return ps.reduce((a,p)=>{const f=fin(p);a.budget+=Number(p.budget)||0;a.revenue+=f.revenue;a.cost+=f.cost;a.paid+=f.paid;a.supplier+=f.supplier;return a},{budget:0,revenue:0,cost:0,paid:0,supplier:0});
+}
+const docs=projects.flatMap((p,i)=>[{id:'HS-'+(i+1)+'A',project:p.id,type:'Hợp đồng',title:'Hồ sơ hợp đồng mẫu '+p.id,status:'Đã rà soát'},{id:'HS-'+(i+1)+'B',project:p.id,type:'Nghiệm thu',title:'Biên bản nghiệm thu mẫu '+p.id,status:p.progress===100?'Đã rà soát':'Đang chuẩn bị'}]);
+const approvals=projects.filter((p,i)=>i%2===0).map((p,i)=>({id:'PD-'+(i+1),project:p.id,title:['Đề xuất bổ sung vật tư mẫu','Đề xuất duyệt bản vẽ mẫu','Đề xuất điều chỉnh kế hoạch mẫu','Đề xuất nghiệm thu mẫu','Đề xuất thiết bị mẫu'][i],amount:round(p.budget*.02),reason:'Đề xuất minh họa quy trình điều hành.',status:i===3?'Đã duyệt':'Chờ duyệt',comment:''}));
+const tasks=projects.map((p,i)=>({id:'CV-'+(i+1),project:p.id,owner:p.manager,title:'Rà soát tiến độ và hồ sơ '+p.id,due:p.due,done:p.progress===100}));
+const inScope=rows=>rows.filter(r=>projectBy(r.project));
+function renderIoc(){
+ const ps=selectPS().filter(p=>!dashCompany||p.company===dashCompany);
+ const s=summary(ps),ids=ps.map(p=>p.id),pending=approvals.filter(a=>ids.includes(a.project)&&a.status==='Chờ duyệt').length,open=tasks.filter(a=>ids.includes(a.project)&&!a.done).length;
+ hero.innerHTML='<div class="vtt-hero"><div class="row wrap"><div><h3>Trung tâm điều hành doanh nghiệp số</h3><p>'+esc(isAdmin()?'Ban lãnh đạo · Toàn hệ thống':isManager()?comp(currentUser.company).name:'Nhân viên · Dự án được giao')+' · Dữ liệu minh họa</p></div><button class="btn secondary small" data-goto="export">Báo cáo điều hành →</button></div></div>'+
+ (isEmployee()?kpis([['Công việc mẫu chưa xong',open,'Trong dự án được giao'],['Hồ sơ dự án',docs.filter(d=>ids.includes(d.project)).length,'Danh mục mẫu']]):kpis([['Doanh thu ghi nhận mẫu',money(s.revenue),'Tổng dự án đang lọc'],['Chênh lệch thu - chi mẫu',money(s.revenue-s.cost),'Doanh thu trừ chi phí'],['Đề xuất chờ duyệt',pending,'Cần xử lý']]))+
+ '<div class="vtt-actions">'+btn('goto','Lịch Gantt','gantt')+(!isEmployee()?btn('goto','Tài chính','finance')+btn('goto','Giao việc','hr')+btn('goto','Phê duyệt','approvals'):'')+btn('goto','Hồ sơ','docs')+btn('goto','Xuất báo cáo','export')+'</div>';
+}
+function startDate(p){if(p.vttStart)return new Date(p.vttStart+'T00:00:00');const end=parseDue(p.due);const d=new Date(end);d.setMonth(d.getMonth()-[4,6,3,5,8,7][(Number(p.id.split('-')[1])||0)%6]);return d}
+function validDate(d){return d instanceof Date&&!isNaN(d.getTime())}
+function renderGantt(){
+ const ps=selectPS().filter(p=>validDate(startDate(p))&&validDate(parseDue(p.due)));
+ const min=ps.length?Math.min(...ps.map(p=>+startDate(p))):+refDate,max=ps.length?Math.max(...ps.map(p=>+parseDue(p.due))):+refDate+86400000;
+ const span=Math.max(86400000,max-min);
+ const rows=ps.map(p=>{const st=startDate(p),end=parseDue(p.due),left=Math.max(0,100*(+st-min)/span),w=Math.max(1,Math.min(100-left,100*(+end-+st)/span));return '<tr><td>'+pLink(p)+'</td><td>'+dateText(st)+'<br>'+dateText(end)+'</td><td style="width:46%"><div class="vtt-track"><div class="vtt-plan '+health(p).key+'" style="left:'+left+'%;width:'+w+'%"><span class="vtt-complete" style="width:'+Math.min(100,Math.max(0,p.progress))+'%"></span></div></div></td><td><strong>'+p.progress+'%</strong><br>'+pill(health(p).label)+'</td><td>'+(!isEmployee()&&canEditProject(p)?btn('start','Sửa ngày bắt đầu',p.id):'')+'</td></tr>'}).join('');
+ $('#view-gantt').innerHTML='<div class="card"><h3>Tiến độ kế hoạch và thực hiện</h3>'+note('Ngày bắt đầu mặc định được giả định từ hạn mẫu; thanh nhạt là thời gian kế hoạch, thanh đậm là tỷ lệ hoàn thành. Không phải lịch thi công thực tế.')+
+ '<div class="vtt-dates"><span>'+dateText(new Date(min))+'</span><span>'+dateText(new Date((min+max)/2))+'</span><span>'+dateText(new Date(max))+'</span></div>'+table(['Dự án','Bắt đầu / Hạn','Tiến độ trên trục thời gian','Thực hiện','Điều chỉnh'],rows)+'</div>';
+}
+function renderFinance(){
+ const ps=selectPS(),s=summary(ps);
+ $('#view-finance').innerHTML=kpis([['Ngân sách mẫu',money(s.budget),'Tổng mức dự án'],['Doanh thu mẫu',money(s.revenue),'Ghi nhận giả lập'],['Chi phí mẫu',money(s.cost),'Chi phí giả lập'],['Chênh lệch thu - chi',money(s.revenue-s.cost),'Không phải lợi nhuận kế toán'],['Phải thu mẫu',money(s.revenue-s.paid),'Doanh thu chưa thu'],['Phải trả mẫu',money(s.cost-s.supplier),'Chi phí chưa thanh toán']])+
+ '<div class="card"><h3>Chi tiết tài chính theo dự án</h3>'+note('Số liệu minh họa được khởi tạo theo ngân sách và tiến độ ban đầu. Có thể sửa thử để xem tổng hợp; thay đổi chỉ trong phiên trình duyệt.')+
+ table(['Dự án','Ngân sách','Doanh thu','Chi phí','Đã thu','Đã trả','Chênh lệch','Thao tác'],ps.map(p=>{const f=fin(p);return '<tr><td>'+pLink(p)+'</td><td>'+money(p.budget)+'</td><td>'+money(f.revenue)+'</td><td>'+money(f.cost)+'</td><td>'+money(f.paid)+'</td><td>'+money(f.supplier)+'</td><td>'+money(f.revenue-f.cost)+'</td><td>'+btn('finance','Điều chỉnh',p.id)+'</td></tr>'}).join(''))+'</div>';
+}
+function renderHR(){
+ const cs=visibleCompanies(),ts=inScope(tasks);
+ const staffCount=cs.reduce((a,c)=>a+c.staff.length,0);
+ const done=ts.filter(t=>t.done).length;
+ $('#view-hr').innerHTML=kpis([['Nhân sự',staffCount,'Mẫu trong phạm vi'],['Công việc',ts.length,'Được phân công'],['Hoàn thành',done+'/'+ts.length,'Theo công việc mẫu']])+
+ '<div class="card vtt-section"><div class="row wrap"><h3>Phân công công việc</h3>'+btn('tasknew','＋ Giao việc mẫu','','')+'</div>'+table(['Công việc','Dự án','Phụ trách','Hạn','Trạng thái','Thao tác'],ts.map(t=>'<tr><td>'+esc(t.title)+'</td><td>'+pLink(projectBy(t.project))+'</td><td>'+esc(t.owner)+'</td><td>'+esc(t.due)+'</td><td>'+pill(t.done?'Hoàn thành':'Đang xử lý')+'</td><td>'+btn('tasktoggle',t.done?'Mở lại':'Hoàn thành',t.id)+'</td></tr>').join(''))+'</div>'+
+ '<div class="card"><h3>Danh mục nhân sự</h3>'+note('Chỉ số giao việc được tính từ nhiệm vụ mẫu của từng nhân sự; có thể cập nhật hồ sơ tại mục Công ty con & nhân sự.')+table(['Nhân sự','Công ty','Chức danh','Công việc','Tỷ lệ hoàn thành'],cs.flatMap(c=>c.staff.map(s=>{const ts2=ts.filter(t=>t.owner===s[0]&&projectBy(t.project).company===c.id),completed=ts2.filter(t=>t.done).length;return '<tr><td><strong>'+esc(s[0])+'</strong></td><td>'+esc(c.name)+'</td><td>'+esc(s[1])+'</td><td>'+completed+'/'+ts2.length+'</td><td>'+(ts2.length?bar(Math.round(completed*100/ts2.length),'green'):'—')+'</td></tr>'})).join(''))+'<div class="vtt-actions"><button class="btn secondary small" data-goto="people">Quản lý hồ sơ nhân sự →</button></div></div>';
+}
+function renderDocs(){
+ const list=inScope(docs);
+ $('#view-docs').innerHTML=kpis([['Hồ sơ mẫu',list.length,'Trong phạm vi'],['Đã rà soát',list.filter(d=>d.status==='Đã rà soát').length,'Có thể xem nội dung mẫu'],['Đang chuẩn bị',list.filter(d=>d.status!=='Đã rà soát').length,'Cần bổ sung']])+
+ '<div class="card"><div class="row wrap"><h3>Kho hồ sơ dự án</h3>'+(!isEmployee()?btn('docnew','＋ Thêm hồ sơ mẫu','',''):'')+'</div>'+note('Chỉ quản lý danh mục và tải phiếu thông tin minh họa. Không tải lên tệp thật, không kết nối kho lưu trữ.')+
+ '<div class="toolbar"><input type="search" id="vttDocSearch" aria-label="Tìm hồ sơ" placeholder="Tìm mã, tên, loại hồ sơ…"></div>'+table(['Mã hồ sơ','Tên / loại','Dự án','Trạng thái','Thao tác'],list.map(d=>'<tr data-vtt-doc-row><td>'+esc(d.id)+'</td><td><strong>'+esc(d.title)+'</strong><br>'+esc(d.type)+'</td><td>'+pLink(projectBy(d.project))+'</td><td>'+pill(d.status)+'</td><td>'+btn('docview','Xem phiếu',d.id)+' '+(!isEmployee()?btn('doctoggle','Đổi trạng thái',d.id):'')+'</td></tr>').join(''))+'</div>';
+ $('#vttDocSearch').oninput=e=>$$('[data-vtt-doc-row]').forEach(r=>r.classList.toggle('hidden',!r.textContent.toLowerCase().includes(e.target.value.toLowerCase())));
+}
+function renderApprovals(){
+ const list=inScope(approvals);
+ $('#view-approvals').innerHTML=kpis([['Đề xuất',list.length,'Trong phạm vi'],['Chờ duyệt',list.filter(a=>a.status==='Chờ duyệt').length,'Cần lãnh đạo xử lý'],['Đã duyệt',list.filter(a=>a.status==='Đã duyệt').length,'Đã xử lý mẫu']])+
+ '<div class="card"><div class="row wrap"><h3>Danh sách đề xuất</h3>'+btn('approvalnew','＋ Tạo đề xuất mẫu','','')+'</div>'+note('Quản lý gửi đề xuất; chỉ quản trị tổng được duyệt hoặc từ chối. Không phát sinh cam kết, giao dịch hay trình ký thực tế.')+
+ table(['Mã / Nội dung','Dự án','Kinh phí mẫu','Trạng thái','Thao tác'],list.map(a=>'<tr><td><strong>'+esc(a.id)+' · '+esc(a.title)+'</strong><br><span class="muted">'+esc(a.reason)+(a.comment?' · Phản hồi: '+esc(a.comment):'')+'</span></td><td>'+pLink(projectBy(a.project))+'</td><td>'+money(a.amount)+'</td><td>'+pill(a.status)+'</td><td>'+(a.status==='Chờ duyệt'&&isAdmin()?btn('approve','Duyệt / Từ chối',a.id):'—')+'</td></tr>').join(''))+'</div>';
+}
+function reportPS(){const co=$('#vttReportCompany')?.value;return selectPS().filter(p=>!co||p.company===co)}
+function renderReportBody(){
+ const ps=reportPS(),s=summary(ps),avg=ps.length?Math.round(ps.reduce((a,p)=>a+p.progress,0)/ps.length):0;
+ $('#vttReportBody').innerHTML=kpis([['Dự án',ps.length,'Đang lọc'],['Tiến độ bình quân',avg+'%','Không trọng số ngân sách'],['Chậm tiến độ',ps.filter(p=>health(p).key==='red').length,'Cần xử lý'],...(!isEmployee()?[['Ngân sách mẫu',money(s.budget),'Trong phạm vi'],['Doanh thu mẫu',money(s.revenue),'Giả lập'],['Chi phí mẫu',money(s.cost),'Giả lập']]:[])])+table(['Mã','Dự án','Đơn vị','Tiến độ','Hạn','Tình trạng',...(!isEmployee()?['Ngân sách (tỷ)','Doanh thu (tỷ)','Chi phí (tỷ)']:[])],ps.map(p=>'<tr><td>'+esc(p.id)+'</td><td>'+esc(p.name)+'</td><td>'+esc(comp(p.company).name)+'</td><td>'+p.progress+'%</td><td>'+esc(p.due)+'</td><td>'+esc(health(p).label)+'</td>'+(!isEmployee()?'<td>'+fmt(p.budget)+'</td><td>'+fmt(fin(p).revenue)+'</td><td>'+fmt(fin(p).cost)+'</td>':'')+'</tr>').join(''));
+}
+function renderExport(){
+ const saved=$('#vttReportCompany')?.value||'';
+ $('#view-export').innerHTML='<div class="vtt-print">VẠN TRƯỜNG THỊNH · BÁO CÁO DEMO</div><div class="card"><h3>Báo cáo điều hành mẫu</h3>'+note('Dữ liệu tổng hợp từ phiên demo hiện tại; không phải báo cáo tài chính hoặc chứng từ chính thức.')+'<div class="vtt-actions"><select id="vttReportCompany" aria-label="Đơn vị báo cáo" style="padding:8px;border:1px solid var(--line);border-radius:8px"><option value="">Tất cả trong phạm vi</option>'+visibleCompanies().map(c=>'<option value="'+esc(c.id)+'">'+esc(c.name)+'</option>').join('')+'</select>'+btn('csv','Xuất CSV (Excel)','','')+btn('print','In / Lưu PDF')+'</div><div id="vttReportBody"></div></div>';
+ if([...$('#vttReportCompany').options].some(o=>o.value===saved))$('#vttReportCompany').value=saved;
+ $('#vttReportCompany').onchange=renderReportBody;renderReportBody();
+}
+function refresh(){if(!currentUser)return;renderIoc();renderGantt();renderDocs();renderExport();if(!isEmployee()){renderFinance();renderHR();renderApprovals()}else for(const x of ['finance','hr','approvals'])$('#view-'+x).innerHTML=''}
+const baseDash=renderDashboard,baseAll=renderAll,baseShow=showView;
+renderDashboard=function(){baseDash();renderIoc()};
+renderAll=function(){baseAll();refresh()};
+showView=function(v){if(currentUser&&allowedViews[currentUser.role].includes(v)&&Object.hasOwn(mod,v))refresh();baseShow(v)};
+function done(msg){logAction(msg);closeModal();refresh();toast(msg)}
+function form(title,body,submit){
+ openModal(title,'<form id="vttForm" class="form">'+body+'<div class="field full"><button class="btn" type="submit">Lưu demo</button></div></form>');
+ $('#vttForm').onsubmit=e=>{e.preventDefault();submit()};
+}
+function saveFile(name,content,type){
+ const blob=new Blob([content],{type}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download=name;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1000);
+}
+function csvValue(v){let x=String(v??'');if(/^[=+\-@\t\r]/.test(x))x="'"+x;return '"'+x.replace(/"/g,'""')+'"'}
+document.addEventListener('click',e=>{
+ const b=e.target.closest('[data-vtt]');if(!b||!currentUser)return;const act=b.dataset.vtt,id=b.dataset.vttId,p=projectBy(id),canManage=!isEmployee();
+ if(act==='goto'){showView(id);return}
+ if(act==='start'&&p&&canManage&&canEditProject(p)){const st=startDate(p),iso=[st.getFullYear(),String(st.getMonth()+1).padStart(2,'0'),String(st.getDate()).padStart(2,'0')].join('-');form('Sửa lịch bắt đầu mẫu',formField('Bắt đầu','<input type="date" id="vttStart" required value="'+iso+'">'),()=>{const d=new Date(get('vttStart')+'T00:00:00');if(d>parseDue(p.due)){toast('Ngày bắt đầu phải trước hoặc bằng hạn.');return}p.vttStart=get('vttStart');done('Đã cập nhật lịch mẫu '+p.id)});return}
+ if(act==='finance'&&p&&canManage){const f=fin(p);form('Điều chỉnh số liệu tài chính mẫu '+p.id,[['revenue','Doanh thu'],['cost','Chi phí'],['paid','Đã thu'],['supplier','Đã trả']].map(([k,n])=>formField(n+' (tỷ đồng)','<input required id="vtt_'+k+'" type="number" min="0" max="1000000" step="0.01" value="'+f[k]+'">')).join(''),()=>{const v=Object.fromEntries(Object.keys(f).map(k=>[k,Number(get('vtt_'+k))]));if(v.paid>v.revenue||v.supplier>v.cost){toast('Đã thu không vượt doanh thu; đã trả không vượt chi phí.');return}financeData[p.id]=v;done('Đã cập nhật tài chính mẫu '+p.id)});return}
+ if(act==='tasknew'&&canManage&&selectPS().length){form('Giao công việc mẫu',formField('Dự án','<select id="vttP">'+pOpts()+'</select>')+formField('Công việc','<input id="vttTitle" required maxlength="160" placeholder="Công việc mẫu">')+formField('Nhân sự','<select id="vttOwner"></select>')+formField('Hạn','<input id="vttDue" type="date" required>'),()=>{const pp=projectBy(get('vttP'));if(!pp||!get('vttOwner'))return;tasks.push({id:'CV-'+(Date.now()),project:pp.id,owner:get('vttOwner'),title:get('vttTitle').trim(),due:dateText(new Date(get('vttDue')+'T00:00:00')),done:false});done('Đã giao công việc mẫu')});const fill=()=>{const pp=projectBy(get('vttP'));$('#vttOwner').innerHTML=comp(pp.company).staff.map(s=>'<option>'+esc(s[0])+'</option>').join('')};$('#vttP').onchange=fill;fill();return}
+ if(act==='tasktoggle'&&canManage){const t=inScope(tasks).find(x=>x.id===id);if(t){t.done=!t.done;done('Đã cập nhật công việc mẫu '+t.id)}return}
+ if(act==='docnew'&&canManage&&selectPS().length){form('Thêm danh mục hồ sơ mẫu',formField('Dự án','<select id="vttP">'+pOpts()+'</select>')+formField('Loại hồ sơ','<select id="vttType"><option>Hợp đồng</option><option>Bản vẽ</option><option>Nghiệm thu</option><option>Giấy phép</option><option>Khác</option></select>')+formField('Tên hồ sơ','<input id="vttTitle" required maxlength="160" placeholder="Tên hồ sơ mẫu">'),()=>{if(!projectBy(get('vttP')))return;docs.push({id:'HS-'+Date.now(),project:get('vttP'),type:get('vttType'),title:get('vttTitle').trim(),status:'Đang chuẩn bị'});done('Đã thêm danh mục hồ sơ mẫu')});return}
+ if(act==='docview'){const d=inScope(docs).find(x=>x.id===id);if(d){openModal('Phiếu hồ sơ mẫu', '<p><strong>'+esc(d.title)+'</strong></p><p>Mã: '+esc(d.id)+' · '+esc(d.type)+'</p><p>Dự án: '+esc(d.project)+' · '+esc(d.status)+'</p>'+note('Chỉ là phiếu demo, không phải tài liệu hoặc hợp đồng thực.')+btn('docdownload','Tải phiếu mẫu',d.id,''))}return}
+ if(act==='docdownload'){const d=inScope(docs).find(x=>x.id===id);if(d)saveFile(d.id+'-demo.txt','VẠN TRƯỜNG THỊNH — PHIẾU MẪU\n'+d.title+'\n'+d.project+'\n'+d.type+'\n'+d.status+'\nKhông phải hồ sơ thực tế.','text/plain;charset=utf-8');return}
+ if(act==='doctoggle'&&canManage){const d=inScope(docs).find(x=>x.id===id);if(d){d.status=d.status==='Đã rà soát'?'Đang chuẩn bị':'Đã rà soát';done('Đã cập nhật hồ sơ mẫu '+d.id)}return}
+ if(act==='approvalnew'&&canManage&&selectPS().length){form('Tạo đề xuất mẫu',formField('Dự án','<select id="vttP">'+pOpts()+'</select>')+formField('Tiêu đề','<input id="vttTitle" required maxlength="160">')+formField('Kinh phí (tỷ)','<input id="vttAmount" type="number" min="0" max="1000000" step=".01" value="0" required>')+formField('Lý do','<textarea id="vttReason" rows="3" required maxlength="500"></textarea>'),()=>{if(!projectBy(get('vttP')))return;approvals.unshift({id:'PD-'+Date.now(),project:get('vttP'),title:get('vttTitle').trim(),amount:Number(get('vttAmount')),reason:get('vttReason').trim(),status:'Chờ duyệt',comment:''});done('Đã gửi đề xuất mẫu chờ duyệt')});return}
+ if(act==='approve'&&isAdmin()){const a=inScope(approvals).find(x=>x.id===id&&x.status==='Chờ duyệt');if(a)form('Xử lý đề xuất mẫu · '+a.id,'<div class="field full"><strong>'+esc(a.title)+'</strong><span>'+money(a.amount)+'</span></div>'+formField('Kết quả','<select id="vttDecision"><option>Đã duyệt</option><option>Từ chối</option></select>')+formField('Ý kiến','<textarea id="vttComment" maxlength="500" required rows="3"></textarea>'),()=>{if(!isAdmin()||a.status!=='Chờ duyệt')return;a.status=get('vttDecision');a.comment=get('vttComment');done('Đã xử lý đề xuất mẫu '+a.id)});return}
+ if(act==='csv'){const rows=[['Mã','Dự án','Công ty','Tiến độ (%)','Hạn','Tình trạng',...(!isEmployee()?['Ngân sách (tỷ)','Doanh thu (tỷ)','Chi phí (tỷ)']:[])],...reportPS().map(p=>[p.id,p.name,comp(p.company).name,p.progress,p.due,health(p).label,...(!isEmployee()?[p.budget,fin(p).revenue,fin(p).cost]:[])])];saveFile('VTT-bao-cao-demo.csv','\ufeff'+rows.map(r=>r.map(csvValue).join(',')).join('\r\n'),'text/csv;charset=utf-8');toast('Đã tạo CSV báo cáo demo');return}
+ if(act==='print'){window.print();return}
+});
+applyPermissions();renderAll();showView('dashboard');
+})();
+
+</script>
