@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mekong Project Group — Quản lý dự án (Demo)</title>
+<meta name="description" content="Demo web quản lý dự án Mekong Project Group: công ty tổng quản lý 5 công ty con. Toàn bộ dữ liệu là dữ liệu mẫu demo.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700;900&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;font-family:'Roboto',Arial,sans-serif;background:#eef3f1;color:#17251f;font-size:16px;line-height:1.5}
+button,input,select,textarea{font-family:'Roboto',Arial,sans-serif;font-size:1rem}
+a{color:#0b6b4f}
+:root{--deep:#07332a;--green:#0b7a55;--green2:#12a06b;--amber:#f2a81d;--red:#c0392b;--card:#fff;--muted:#5d6f67;--line:#dce6e0;--shadow:0 8px 28px rgba(7,51,42,.10)}
+.layout{display:flex;min-height:100vh}
+.sidebar{width:272px;flex:0 0 272px;background:linear-gradient(180deg,#062e25,#0a4a38 62%,#0b6b4f);color:#fff;padding:22px 18px;position:sticky;top:0;height:100vh;overflow:auto}
+.brand{display:flex;gap:12px;align-items:center;margin-bottom:8px}
+.logo{width:52px;height:52px;border-radius:14px;background:linear-gradient(135deg,var(--amber),#ffd36b);color:#07332a;font-weight:900;display:grid;place-items:center;font-size:1.25rem;flex:0 0 52px}
+.brand h1{font-size:1.18rem;line-height:1.2;margin:0}.brand p{margin:3px 0 0;color:#bfe3d4;font-size:.86rem}
+.demo-badge{display:inline-block;background:#fff3d6;color:#7a5200;border:1px solid #f2c14e;border-radius:999px;padding:4px 10px;font-weight:700;font-size:.82rem;margin:14px 0}
+.nav{display:grid;gap:7px;margin-top:8px}
+.nav button{border:0;background:transparent;color:#e8f5ef;text-align:left;padding:12px 13px;border-radius:12px;cursor:pointer;font-weight:500;display:flex;gap:10px;align-items:center;width:100%}
+.nav button:hover{background:rgba(255,255,255,.12)}
+.nav button.active{background:#fff;color:#07332a;font-weight:700}
+.side-note{margin-top:22px;background:rgba(255,255,255,.10);border:1px solid rgba(255,255,255,.18);border-radius:14px;padding:13px;font-size:.9rem;color:#dff2e8}
+.main{flex:1;min-width:0;padding:26px clamp(16px,3vw,38px) 48px}
+.topbar{display:flex;justify-content:space-between;gap:16px;align-items:flex-start;flex-wrap:wrap;margin-bottom:18px}
+.eyebrow{color:var(--green);font-weight:700;letter-spacing:.06em;text-transform:uppercase;font-size:.8rem}
+.topbar h2{font-size:clamp(1.55rem,3vw,2.35rem);line-height:1.15;margin:4px 0 6px;color:var(--deep)}
+.topbar p{margin:0;color:var(--muted);max-width:780px}
+.btn{border:0;border-radius:12px;padding:11px 16px;cursor:pointer;font-weight:700;background:var(--green);color:#fff;box-shadow:var(--shadow)}
+.btn:hover{background:#095f42}.btn.secondary{background:#fff;color:var(--deep);border:1px solid var(--line);box-shadow:none}
+.btn.amber{background:var(--amber);color:#3d2a00}.btn.small{padding:8px 12px;font-size:.92rem}
+.alert{background:#fff8e6;border:1px solid #f0cf7a;border-left:6px solid var(--amber);border-radius:14px;padding:14px 16px;margin-bottom:18px}
+.view{display:none}.view.active{display:block;animation:fade .25s ease}
+@keyframes fade{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
+.grid{display:grid;gap:16px}.kpis{grid-template-columns:repeat(4,minmax(0,1fr))}.cols2{grid-template-columns:repeat(2,minmax(0,1fr))}.cols3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px;box-shadow:var(--shadow)}
+.kpi .label{color:var(--muted);font-weight:500}.kpi .num{font-size:2rem;font-weight:900;color:var(--deep);line-height:1.15;margin:6px 0}.kpi .sub{color:var(--muted);font-size:.92rem}
+.card h3{margin:0 0 12px;color:var(--deep);font-size:1.12rem}.muted{color:var(--muted)}.small{font-size:.9rem}
+.bar{height:11px;background:#e3ece7;border-radius:999px;overflow:hidden}.bar>i{display:block;height:100%;background:linear-gradient(90deg,var(--green2),var(--amber));border-radius:999px}
+.row{display:flex;justify-content:space-between;gap:12px;align-items:center}.wrap{flex-wrap:wrap}
+.pill{display:inline-flex;align-items:center;border-radius:999px;padding:3px 10px;font-size:.83rem;font-weight:700;white-space:nowrap}
+.ok{background:#e2f4ea;color:#09633f}.warn{background:#fff0cf;color:#7a5200}.bad{background:#fde4e0;color:#922b1e}.info{background:#e1eefb;color:#124f7d}.gray{background:#edf1ef;color:#46564e}
+.toolbar{display:flex;gap:10px;flex-wrap:wrap;margin:0 0 16px}.toolbar input,.toolbar select,.field input,.field select,.field textarea{border:1px solid #cbd9d1;border-radius:12px;padding:11px 12px;background:#fff;min-height:46px}
+.toolbar input{flex:1;min-width:200px}
+.table-wrap{overflow-x:auto;border:1px solid var(--line);border-radius:16px;background:#fff}
+table{border-collapse:collapse;width:100%;min-width:760px}th,td{text-align:left;padding:12px 13px;border-bottom:1px solid var(--line);vertical-align:top}th{background:#f2f7f4;color:var(--deep);font-size:.9rem}tr:last-child td{border-bottom:0}tbody tr:hover{background:#f7fbf8}
+.project-card{cursor:pointer}.project-card:hover{border-color:#9fd0b8}
+.company-head{display:flex;gap:12px;align-items:center}.avatar{width:48px;height:48px;border-radius:50%;background:#dff2e8;color:#075c40;font-weight:900;display:grid;place-items:center;flex:0 0 48px}
+.staff{display:flex;gap:11px;padding:11px 0;border-top:1px solid var(--line)}
+.timeline{display:grid}.step{display:grid;grid-template-columns:28px 1fr;gap:10px;padding-bottom:16px}.dot{width:22px;height:22px;border-radius:50%;background:var(--green);color:#fff;display:grid;place-items:center;font-size:.78rem;font-weight:700;margin-top:2px}
+.modal-back{position:fixed;inset:0;background:rgba(4,32,25,.58);display:none;place-items:center;padding:16px;z-index:50}.modal-back.open{display:grid}
+.modal{background:#fff;border-radius:20px;max-width:720px;width:100%;max-height:92vh;overflow:auto;padding:22px;box-shadow:0 24px 70px rgba(0,0,0,.28)}
+.modal h3{margin:0;color:var(--deep);font-size:1.35rem}.close{border:0;background:#edf3f0;width:40px;height:40px;border-radius:50%;cursor:pointer;font-size:1.15rem}
+.form{display:grid;grid-template-columns:1fr 1fr;gap:13px;margin-top:14px}.field{display:grid;gap:6px}.field.full{grid-column:1/-1}.field label{font-weight:700;color:var(--deep)}
+.toast{position:fixed;right:18px;bottom:18px;background:#07332a;color:#fff;border-radius:14px;padding:14px 17px;box-shadow:0 16px 40px rgba(0,0,0,.25);z-index:80;max-width:min(420px,calc(100vw - 36px));display:none}.toast.show{display:block}
+.footer{color:var(--muted);margin-top:26px;font-size:.92rem}.menu-btn{display:none}
+@media(max-width:1020px){.kpis{grid-template-columns:repeat(2,1fr)}.cols3{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:760px){.layout{display:block}.sidebar{width:auto;height:auto;position:sticky;z-index:40;padding:14px 16px}.brand h1{font-size:1.05rem}.logo{width:44px;height:44px;flex-basis:44px}.menu-btn{display:inline-block;margin-left:auto}.nav{display:none;margin-top:12px}.nav.open{display:grid;grid-template-columns:1fr 1fr}.side-note{display:none}.demo-badge{margin:8px 0 0}.main{padding:18px 14px 40px}.kpis,.cols2,.cols3,.form{grid-template-columns:1fr}.nav button{padding:10px;font-size:.94rem}table{min-width:680px}.topbar .btn{width:100%}}
+</style>
+</head>
+<body>
+<div class="layout">
+<aside class="sidebar">
+<div class="brand"><div class="logo">M</div><div><h1>Mekong Project Group</h1><p>Công ty tổng • Quản lý dự án</p></div><button class="btn secondary small menu-btn" id="menuBtn" type="button">☰ Menu</button></div>
+<span class="demo-badge">⚠ BẢN DEMO — DỮ LIỆU MẪU</span>
+<nav class="nav" id="mainNav" aria-label="Điều hướng chính">
+<button type="button" data-view="dashboard" class="active">📊 Bảng điều khiển tổng quan</button>
+<button type="button" data-view="projects">📁 Danh sách dự án</button>
+<button type="button" data-view="progress">📈 Tiến độ dự án</button>
+<button type="button" data-view="people">🏢 Công ty con &amp; nhân sự</button>
+<button type="button" data-view="reports">🧾 Báo cáo &amp; khắc phục</button>
+<button type="button" data-view="tax">💼 Báo cáo thuế</button>
+<button type="button" data-view="law">⚖️ Quy định pháp luật</button>
+</nav>
+<div class="side-note"><strong>Mô hình vận hành (demo)</strong><br>Công ty tổng giao dự án, đặt mục tiêu và quản lý tổng thể. 5 công ty con tự tổ chức triển khai, báo cáo tiến độ — thiếu sót — thuế về công ty tổng.</div>
+</aside>
+<main class="main">
+<header class="topbar"><div><div class="eyebrow">Mekong Project Group • Tên tạm thời</div><h2 id="pageTitle">Bảng điều khiển tổng quan</h2><p id="pageDesc">Tổng hợp dự án, tiến độ, nhân sự và cảnh báo của toàn hệ thống 5 công ty con.</p></div><button class="btn amber" id="assignBtn" type="button">＋ Giao dự án mới (demo)</button></header>
+<div class="alert"><strong>Lưu ý demo:</strong> Toàn bộ tên công ty con, nhân sự, dự án, số tiền, tiến độ, báo cáo thuế và mốc pháp luật trong trang này là <strong>dữ liệu mẫu để trình diễn giao diện</strong>, không phải số liệu thật và không dùng để ra quyết định kinh doanh, kế toán hay pháp lý.</div>
+
+<section class="view active" id="view-dashboard">
+<div class="grid kpis" id="kpiGrid"></div>
+<div class="grid cols2" style="margin-top:16px">
+<div class="card"><h3>Tiến độ bình quân theo công ty con (mẫu)</h3><div id="companyProgress"></div></div>
+<div class="card"><h3>Cảnh báo cần công ty tổng xử lý</h3><div id="alertList"></div></div>
+</div>
+<div class="card" style="margin-top:16px"><div class="row wrap"><h3 style="margin:0">Dự án nổi bật đang triển khai</h3><button class="btn secondary small" type="button" data-goto="projects">Xem tất cả dự án →</button></div><div class="grid cols3" id="featuredProjects" style="margin-top:14px"></div></div>
+<div class="card" style="margin-top:16px"><h3>Quy trình giao — làm — quản lý</h3><div class="timeline">
+<div class="step"><span class="dot">1</span><div><strong>Công ty tổng giao dự án:</strong> phê duyệt mục tiêu, ngân sách mẫu, hạn hoàn thành và chỉ tiêu chất lượng.</div></div>
+<div class="step"><span class="dot">2</span><div><strong>Công ty con tự triển khai:</strong> phân công nhân sự, thi công / tư vấn / giám sát theo chuyên môn, tự chịu trách nhiệm tiến độ.</div></div>
+<div class="step"><span class="dot">3</span><div><strong>Báo cáo định kỳ:</strong> cập nhật tiến độ, thiếu sót, biện pháp khắc phục, nghĩa vụ thuế và rủi ro pháp lý.</div></div>
+<div class="step"><span class="dot">4</span><div><strong>Công ty tổng quản lý:</strong> kiểm tra, cảnh báo chậm tiến độ, điều phối nguồn lực giữa 5 công ty con và nghiệm thu.</div></div>
+</div></div>
+</section>
+
+<section class="view" id="view-projects">
+<div class="toolbar"><input id="projectSearch" type="search" placeholder="Tìm dự án, mã dự án, địa điểm…" aria-label="Tìm dự án"><select id="projectCompany" aria-label="Lọc theo công ty con"></select><select id="projectStatus" aria-label="Lọc theo trạng thái"><option value="">Mọi trạng thái</option><option>Đang triển khai</option><option>Chậm tiến độ</option><option>Sắp nghiệm thu</option><option>Chuẩn bị khởi động</option><option>Hoàn thành</option></select></div>
+<p class="muted" id="projectCount"></p><div class="grid cols2" id="projectGrid"></div>
+</section>
+
+<section class="view" id="view-progress">
+<div class="card"><h3>Bảng tiến độ toàn hệ thống (dữ liệu mẫu)</h3><p class="muted">Bấm vào tên dự án để xem chi tiết và thử cập nhật tiến độ trong bản demo. Thay đổi chỉ lưu tạm trên trình duyệt này.</p><div class="table-wrap"><table><thead><tr><th>Dự án</th><th>Công ty con phụ trách</th><th>Tiến độ</th><th>Hạn mẫu</th><th>Trạng thái</th></tr></thead><tbody id="progressBody"></tbody></table></div></div>
+<div class="grid cols2" style="margin-top:16px"><div class="card"><h3>Mốc sắp tới</h3><div id="milestones"></div></div><div class="card"><h3>Nguyên tắc theo dõi của công ty tổng</h3><ul><li>Chậm từ 5% so với kế hoạch: công ty con phải giải trình và đề xuất khắc phục.</li><li>Chậm từ 10% hoặc quá hạn: công ty tổng họp điều phối, cân nhắc bổ sung nhân sự.</li><li>Mọi thay đổi ngân sách, phạm vi phải được công ty tổng phê duyệt trước.</li><li>Nghiệm thu chỉ thực hiện khi đủ hồ sơ chất lượng, an toàn và pháp lý.</li></ul></div></div>
+</section>
+
+<section class="view" id="view-people">
+<p class="muted">5 công ty con chuyên ngành, mỗi công ty hiển thị <strong>3 nhân sự mẫu</strong>. Tên, điện thoại và email đều là dữ liệu giả lập cho demo.</p>
+<div class="grid cols2" id="companyGrid"></div>
+</section>
+
+<section class="view" id="view-reports">
+<div class="grid kpis" id="reportKpis"></div>
+<div class="card" style="margin-top:16px"><h3>Báo cáo thiếu sót &amp; biện pháp khắc phục trong kinh doanh (mẫu)</h3><div class="table-wrap"><table><thead><tr><th>Thiếu sót / rủi ro</th><th>Đơn vị</th><th>Mức độ</th><th>Biện pháp khắc phục</th><th>Phụ trách • Hạn</th><th>Trạng thái</th></tr></thead><tbody id="issueBody"></tbody></table></div><p class="muted small">Bấm nút trạng thái để thử chuyển “Đang khắc phục” → “Đã khắc phục” trong demo.</p></div>
+</section>
+
+<section class="view" id="view-tax">
+<div class="alert"><strong>Báo cáo thuế mẫu:</strong> Các kỳ, hạn nộp và trạng thái dưới đây chỉ minh họa cách theo dõi. Khi vận hành thật, kế toán phải đối chiếu quy định hiện hành, thông báo của cơ quan thuế và hồ sơ từng công ty.</div>
+<div class="card"><h3>Theo dõi nghĩa vụ thuế theo công ty con (demo)</h3><div class="table-wrap"><table><thead><tr><th>Nghĩa vụ</th><th>Công ty con</th><th>Kỳ mẫu</th><th>Hạn theo dõi mẫu</th><th>Trạng thái</th><th>Ghi chú</th></tr></thead><tbody id="taxBody"></tbody></table></div></div>
+<div class="grid cols3" style="margin-top:16px"><div class="card"><h3>Thuế GTGT</h3><p class="muted">Theo dõi hóa đơn đầu ra/đầu vào, tờ khai và nộp thuế đúng kỳ; rà soát hóa đơn dự án xây dựng, tư vấn, giám sát.</p></div><div class="card"><h3>Thuế TNDN &amp; TNCN</h3><p class="muted">Tạm nộp, quyết toán, khấu trừ và chứng từ chi phí dự án; đối chiếu bảng lương nhân sự từng công ty con.</p></div><div class="card"><h3>Hồ sơ &amp; lưu trữ</h3><p class="muted">Lưu hợp đồng, nghiệm thu, thanh toán, hóa đơn điện tử theo từng dự án để phục vụ kiểm tra, quyết toán.</p></div></div>
+</section>
+
+<section class="view" id="view-law">
+<div class="alert"><strong>Cập nhật pháp luật — mục theo dõi demo:</strong> Danh sách dưới đây là các nhóm quy định cần rà soát thường xuyên, không thay thế tư vấn pháp lý. Trước khi áp dụng, kiểm tra văn bản gốc, hiệu lực và văn bản sửa đổi mới nhất tại <a href="https://vbpl.vn" target="_blank" rel="noopener">Cơ sở dữ liệu quốc gia về văn bản pháp luật (vbpl.vn)</a>.</div>
+<div class="toolbar"><input id="lawSearch" type="search" placeholder="Tìm quy định: đấu thầu, xây dựng, đất đai, thuế…" aria-label="Tìm quy định pháp luật"></div>
+<div class="grid cols2" id="lawGrid"></div>
+</section>
+
+<footer class="footer">Mekong Project Group (tên tạm thời) • Bản demo giao diện quản lý dự án • Font Roboto • Dữ liệu mẫu — không phải thông tin doanh nghiệp thật.</footer>
+</main></div>
+
+<div class="modal-back" id="modalBack" role="dialog" aria-modal="true" aria-labelledby="modalTitle"><div class="modal"><div class="row"><h3 id="modalTitle">Chi tiết</h3><button class="close" id="modalClose" type="button" aria-label="Đóng">×</button></div><div id="modalBody"></div></div></div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script>
+const companies=[
+{id:'agri',code:'MKG-AGRI',icon:'🌾',name:'Mekong Nông Nghiệp',field:'Nông nghiệp công nghệ cao, vùng nguyên liệu, tưới tiết kiệm',staff:[['Nguyễn Văn Mẫu A','Giám đốc công ty con (mẫu)','0900 000 101','mau.a@example.com'],['Trần Thị Mẫu B','Trưởng phòng kỹ thuật nông nghiệp (mẫu)','0900 000 102','mau.b@example.com'],['Lê Văn Mẫu C','Điều phối dự án đồng ruộng (mẫu)','0900 000 103','mau.c@example.com']]},
+{id:'design',code:'MKG-DESIGN',icon:'📐',name:'Mekong Tư Vấn Thiết Kế',field:'Tư vấn khảo sát, lập dự án, thiết kế bản vẽ thi công',staff:[['Phạm Thị Mẫu D','Giám đốc tư vấn thiết kế (mẫu)','0900 000 201','mau.d@example.com'],['Hoàng Văn Mẫu E','Chủ nhiệm thiết kế (mẫu)','0900 000 202','mau.e@example.com'],['Vũ Thị Mẫu F','Kỹ sư dự toán — hồ sơ (mẫu)','0900 000 203','mau.f@example.com']]},
+{id:'infra',code:'MKG-INFRA',icon:'🌉',name:'Mekong Cầu Đường Thủy Lợi',field:'Xây dựng cầu, đường giao thông nông thôn, kênh mương thủy lợi',staff:[['Đỗ Văn Mẫu G','Giám đốc thi công (mẫu)','0900 000 301','mau.g@example.com'],['Bùi Thị Mẫu H','Chỉ huy trưởng công trường (mẫu)','0900 000 302','mau.h@example.com'],['Ngô Văn Mẫu I','Kỹ sư cầu đường — an toàn (mẫu)','0900 000 303','mau.i@example.com']]},
+{id:'super',code:'MKG-SUPER',icon:'🔎',name:'Mekong Giám Sát Công Trình',field:'Giám sát thi công, kiểm định chất lượng, nghiệm thu',staff:[['Đặng Thị Mẫu K','Giám đốc giám sát (mẫu)','0900 000 401','mau.k@example.com'],['Trịnh Văn Mẫu L','Tư vấn giám sát trưởng (mẫu)','0900 000 402','mau.l@example.com'],['Lý Thị Mẫu M','Kỹ sư chất lượng — hồ sơ (mẫu)','0900 000 403','mau.m@example.com']]},
+{id:'aqua',code:'MKG-AQUA',icon:'🐟',name:'Mekong Biển & Nuôi Trồng',field:'Công trình nông nghiệp ven biển, dự án biển, nuôi trồng thủy sản',staff:[['Mai Văn Mẫu N','Giám đốc dự án biển (mẫu)','0900 000 501','mau.n@example.com'],['Chu Thị Mẫu O','Kỹ sư nuôi trồng thủy sản (mẫu)','0900 000 502','mau.o@example.com'],['Tạ Văn Mẫu P','Điều phối vùng nuôi — môi trường (mẫu)','0900 000 503','mau.p@example.com']]}
+];
+let projects=[
+{id:'DA-001',name:'Vùng lúa chất lượng cao — tưới tiết kiệm (mẫu)',company:'agri',place:'Đồng bằng sông Cửu Long (mẫu)',budget:48,progress:72,status:'Đang triển khai',due:'30/06/2027',manager:'Nguyễn Văn Mẫu A',desc:'Công ty tổng giao mục tiêu vùng nguyên liệu; MKG-AGRI tự tổ chức sản xuất, liên kết nông hộ và báo cáo mùa vụ.'},
+{id:'DA-002',name:'Nhà kính rau màu công nghệ cao (mẫu)',company:'agri',place:'Khu nông nghiệp mẫu',budget:26,progress:45,status:'Chậm tiến độ',due:'31/03/2027',manager:'Trần Thị Mẫu B',desc:'Chậm do chờ thiết bị mẫu; cần công ty tổng điều phối nhà cung cấp và bổ sung nhân sự lắp đặt.'},
+{id:'DA-003',name:'Thiết kế hệ thống kênh tưới cấp 2 (mẫu)',company:'design',place:'Tuyến kênh mẫu',budget:9,progress:88,status:'Sắp nghiệm thu',due:'28/02/2027',manager:'Phạm Thị Mẫu D',desc:'Hoàn thiện hồ sơ thiết kế, dự toán và thẩm tra trước khi bàn giao cho đơn vị thi công.'},
+{id:'DA-004',name:'Khảo sát — lập dự án cầu nông thôn (mẫu)',company:'design',place:'Xã mẫu, tỉnh mẫu',budget:6,progress:34,status:'Đang triển khai',due:'30/04/2027',manager:'Hoàng Văn Mẫu E',desc:'Khảo sát địa hình, địa chất, phương án cầu và tổng mức đầu tư dự kiến.'},
+{id:'DA-005',name:'Xây dựng cầu bê tông nông thôn (mẫu)',company:'infra',place:'Ấp mẫu',budget:85,progress:61,status:'Đang triển khai',due:'31/08/2027',manager:'Đỗ Văn Mẫu G',desc:'Thi công mố, trụ, dầm và đường dẫn; công ty tổng kiểm tra an toàn, chất lượng theo mốc.'},
+{id:'DA-006',name:'Nâng cấp đường ven kênh và cống thủy lợi (mẫu)',company:'infra',place:'Tuyến ven kênh mẫu',budget:64,progress:52,status:'Chậm tiến độ',due:'30/05/2027',manager:'Bùi Thị Mẫu H',desc:'Ảnh hưởng mưa và mặt bằng mẫu; đã lập kế hoạch bù tiến độ trình công ty tổng.'},
+{id:'DA-007',name:'Giám sát thi công đê bao chống ngập (mẫu)',company:'super',place:'Vùng đê bao mẫu',budget:12,progress:79,status:'Đang triển khai',due:'30/06/2027',manager:'Đặng Thị Mẫu K',desc:'Giám sát chất lượng đất đắp, cấu kiện và hồ sơ nghiệm thu từng giai đoạn.'},
+{id:'DA-008',name:'Kiểm định chất lượng công trình thủy lợi (mẫu)',company:'super',place:'Hệ thống thủy lợi mẫu',budget:8,progress:100,status:'Hoàn thành',due:'15/12/2026',manager:'Trịnh Văn Mẫu L',desc:'Đã hoàn thành báo cáo kiểm định mẫu và bàn giao hồ sơ cho công ty tổng.'},
+{id:'DA-009',name:'Vùng nuôi tôm công nghệ cao ven biển (mẫu)',company:'aqua',place:'Ven biển mẫu',budget:72,progress:57,status:'Đang triển khai',due:'31/10/2027',manager:'Mai Văn Mẫu N',desc:'Ao nuôi, hệ thống cấp thoát, xử lý nước và quan trắc môi trường vùng nuôi.'},
+{id:'DA-010',name:'Công trình bảo vệ bờ biển — nuôi trồng kết hợp (mẫu)',company:'aqua',place:'Bờ biển mẫu',budget:95,progress:18,status:'Chuẩn bị khởi động',due:'31/12/2027',manager:'Chu Thị Mẫu O',desc:'Chuẩn bị hồ sơ môi trường, phương án thi công theo mùa biển và kế hoạch sinh kế.'}
+];
+const issues=[
+['Chậm nhập thiết bị nhà kính, nguy cơ trễ mùa vụ mẫu','MKG-AGRI','Cao','Chốt nhà cung cấp dự phòng, chia giai đoạn lắp đặt, báo cáo tuần cho công ty tổng','Nguyễn Văn Mẫu A • 15/01/2027','Đang khắc phục'],
+['Hồ sơ dự toán một số hạng mục chưa thống nhất đơn giá mẫu','MKG-DESIGN','Trung bình','Rà soát định mức, lập bảng so sánh đơn giá, trình công ty tổng phê duyệt','Vũ Thị Mẫu F • 20/01/2027','Đang khắc phục'],
+['Mặt bằng đường ven kênh bàn giao chưa đủ theo kế hoạch mẫu','MKG-INFRA','Cao','Thi công cuốn chiếu đoạn đã có mặt bằng, phối hợp địa phương mẫu, bù ca khi thời tiết tốt','Bùi Thị Mẫu H • 28/02/2027','Đang khắc phục'],
+['Biên bản nghiệm thu hiện trường còn thiếu chữ ký mẫu','MKG-SUPER','Trung bình','Số hóa checklist, nhắc hạn ký biên bản trong 48 giờ, lưu hồ sơ theo dự án','Lý Thị Mẫu M • 10/01/2027','Đã khắc phục'],
+['Quan trắc nước vùng nuôi chưa đủ tần suất mẫu','MKG-AQUA','Cao','Tăng điểm lấy mẫu, thuê phòng thí nghiệm mẫu, cảnh báo sớm khi chỉ tiêu vượt ngưỡng','Tạ Văn Mẫu P • 25/01/2027','Đang khắc phục'],
+['Báo cáo tuần của một số dự án gửi chậm, số liệu chưa khớp mẫu','Công ty tổng','Trung bình','Dùng mẫu báo cáo chung, chốt số liệu thứ Sáu, dashboard tự tổng hợp','Văn phòng tổng (mẫu) • 31/01/2027','Đang khắc phục']
+];
+const taxes=[
+['Tờ khai & nộp thuế GTGT','MKG-AGRI','Tháng/quý mẫu','Theo kỳ kê khai mẫu','Đã theo dõi','Đối chiếu hóa đơn vật tư, dịch vụ nông nghiệp'],
+['Tờ khai & nộp thuế GTGT','MKG-DESIGN','Tháng/quý mẫu','Theo kỳ kê khai mẫu','Cần rà soát','Kiểm tra hóa đơn tư vấn theo mốc nghiệm thu'],
+['Tạm nộp thuế TNDN','MKG-INFRA','Quý mẫu','Cuối kỳ tạm nộp mẫu','Đang chuẩn bị','Ước tính doanh thu — chi phí thi công dự án'],
+['Khấu trừ & kê khai thuế TNCN','MKG-SUPER','Tháng/quý mẫu','Theo kỳ trả lương mẫu','Đã theo dõi','Đối chiếu bảng lương, hợp đồng chuyên gia mẫu'],
+['Quyết toán thuế năm','MKG-AQUA','Năm mẫu','Theo hạn quyết toán mẫu','Chưa đến kỳ','Chuẩn bị hồ sơ chi phí vùng nuôi, môi trường'],
+['Lệ phí môn bài & hồ sơ đăng ký','Toàn hệ thống','Năm mẫu','Đầu năm mẫu','Đã theo dõi','Rà soát chi nhánh, địa điểm kinh doanh nếu có thay đổi']
+];
+const laws=[
+['Luật Xây dựng và quy định về quản lý dự án đầu tư xây dựng','Xây dựng','Theo dõi điều kiện năng lực, giấy phép, quản lý chất lượng, nghiệm thu và bảo hành công trình cầu đường, thủy lợi, ven biển.'],
+['Luật Đấu thầu và lựa chọn nhà thầu','Đấu thầu','Rà soát kế hoạch lựa chọn nhà thầu, hồ sơ mời thầu, đánh giá hồ sơ và công khai thông tin theo quy định hiện hành.'],
+['Luật Đầu tư công','Đầu tư','Áp dụng khi dự án sử dụng vốn đầu tư công: chủ trương, thẩm định, bố trí vốn, giải ngân và quyết toán.'],
+['Luật Đất đai','Đất đai','Kiểm tra thu hồi, bồi thường, giao/thuê đất, chuyển mục đích sử dụng đất cho dự án nông nghiệp, hạ tầng và nuôi trồng.'],
+['Luật Bảo vệ môi trường','Môi trường','Đánh giá tác động môi trường, giấy phép môi trường, quan trắc nước thải vùng nuôi và quản lý chất thải thi công.'],
+['Luật Thủy sản & quy định nuôi trồng thủy sản','Thủy sản / biển','Điều kiện cơ sở nuôi, an toàn thực phẩm, truy xuất nguồn gốc, giao khu vực biển và bảo vệ nguồn lợi thủy sản.'],
+['Luật Doanh nghiệp & quản trị công ty con','Doanh nghiệp','Điều lệ, vốn góp, người đại diện, báo cáo tài chính hợp nhất và thẩm quyền phê duyệt giữa công ty tổng — công ty con.'],
+['Luật Quản lý thuế, hóa đơn điện tử & kế toán','Thuế','Kê khai, nộp, quyết toán thuế; hóa đơn điện tử; lưu trữ chứng từ và xử phạt vi phạm hành chính về thuế, hóa đơn.'],
+['An toàn lao động trong thi công xây dựng','An toàn','Huấn luyện an toàn, biện pháp thi công trên sông/biển, thiết bị bảo hộ và ứng phó sự cố công trường.'],
+['Quy định về đê điều, thủy lợi, phòng chống thiên tai','Thủy lợi','Hành lang bảo vệ công trình, vận hành cống/kênh, phương án ứng phó mưa lũ, sạt lở và xâm nhập mặn.']
+];
+const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+const comp=id=>companies.find(c=>c.id===id);
+const esc=s=>String(s).replace(/[&<>"']/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
+function pill(st){const cls=st.includes('Chậm')||st==='Cao'?'bad':st.includes('khắc phục')||st.includes('rà soát')||st.includes('chuẩn bị')||st==='Trung bình'?'warn':st.includes('Hoàn thành')||st.includes('Đã')||st.includes('nghiệm thu')?'ok':'info';return '<span class="pill '+cls+'">'+esc(st)+'</span>'}
+function bar(p){return '<div class="row"><div class="bar" style="flex:1"><i style="width:'+p+'%"></i></div><strong>'+p+'%</strong></div>'}
+function toast(msg){const t=$('#toast');t.textContent=msg;t.classList.add('show');setTimeout(()=>t.classList.remove('show'),4200)}
+function projectCard(p){const c=comp(p.company);return '<article class="card project-card" data-project="'+p.id+'" tabindex="0"><div class="row wrap"><span class="pill gray">'+p.id+' • '+c.code+'</span>'+pill(p.status)+'</div><h3 style="margin-top:12px">'+esc(p.name)+'</h3><p class="muted small">'+c.icon+' '+esc(c.name)+'<br>📍 '+esc(p.place)+' • Hạn mẫu: '+esc(p.due)+'<br>Ngân sách mẫu: <strong>'+p.budget+' tỷ đồng</strong> • Phụ trách: '+esc(p.manager)+'</p>'+bar(p.progress)+'<p class="small" style="margin-bottom:0">Bấm để xem chi tiết →</p></article>'}
+function renderDashboard(){
+const totalBudget=projects.reduce((a,p)=>a+p.budget,0),avg=Math.round(projects.reduce((a,p)=>a+p.progress,0)/projects.length),late=projects.filter(p=>p.status==='Chậm tiến độ').length,openIssues=issues.filter(i=>i[5]!=='Đã khắc phục').length;
+$('#kpiGrid').innerHTML=[['Công ty con','5','Nông nghiệp • Thiết kế • Cầu đường thủy lợi • Giám sát • Biển & nuôi trồng'],['Dự án mẫu',projects.length,'Tổng ngân sách mẫu '+totalBudget+' tỷ đồng'],['Tiến độ bình quân',avg+'%','Tính trên toàn bộ dự án mẫu'],['Cảnh báo đang mở',(late+openIssues),'Gồm '+late+' dự án chậm và '+openIssues+' thiếu sót đang khắc phục']].map(k=>'<div class="card kpi"><div class="label">'+k[0]+'</div><div class="num">'+k[1]+'</div><div class="sub">'+k[2]+'</div></div>').join('');
+$('#companyProgress').innerHTML=companies.map(c=>{const ps=projects.filter(p=>p.company===c.id),a=ps.length?Math.round(ps.reduce((x,p)=>x+p.progress,0)/ps.length):0;return '<div style="margin-bottom:15px"><div class="row wrap"><strong>'+c.icon+' '+esc(c.name)+'</strong><span class="muted small">'+ps.length+' dự án mẫu</span></div>'+bar(a)+'</div>'}).join('');
+$('#alertList').innerHTML=projects.filter(p=>p.status==='Chậm tiến độ').map(p=>'<p>🔴 <strong>'+esc(p.name)+'</strong><br><span class="muted small">'+esc(comp(p.company).name)+' • '+p.progress+'% • Hạn mẫu '+esc(p.due)+'</span></p>').join('')+issues.filter(i=>i[2]==='Cao'&&i[5]!=='Đã khắc phục').map(i=>'<p>🟠 <strong>'+esc(i[0])+'</strong><br><span class="muted small">'+esc(i[1])+' • '+esc(i[4])+'</span></p>').join('');
+$('#featuredProjects').innerHTML=projects.filter(p=>p.status==='Đang triển khai').slice(0,3).map(projectCard).join('');
+}
+function renderProjects(){
+const q=$('#projectSearch').value.toLowerCase(),co=$('#projectCompany').value,st=$('#projectStatus').value;
+const list=projects.filter(p=>(!co||p.company===co)&&(!st||p.status===st)&&((p.name+' '+p.id+' '+p.place+' '+comp(p.company).name).toLowerCase().includes(q)));
+$('#projectCount').textContent='Hiển thị '+list.length+' / '+projects.length+' dự án mẫu. Công ty tổng giao dự án; công ty con tự triển khai và báo cáo.';
+$('#projectGrid').innerHTML=list.length?list.map(projectCard).join(''):'<div class="card">Không tìm thấy dự án mẫu phù hợp. Hãy thử xóa bộ lọc.</div>';
+}
+function renderProgress(){
+$('#progressBody').innerHTML=projects.map(p=>'<tr><td><a href="#" data-project="'+p.id+'"><strong>'+esc(p.name)+'</strong></a><br><span class="muted small">'+p.id+' • '+esc(p.place)+'</span></td><td>'+esc(comp(p.company).name)+'<br><span class="muted small">'+esc(p.manager)+'</span></td><td style="min-width:170px">'+bar(p.progress)+'</td><td>'+esc(p.due)+'</td><td>'+pill(p.status)+'</td></tr>').join('');
+$('#milestones').innerHTML=projects.filter(p=>p.progress<100).slice(0,5).map(p=>'<p>📌 <strong>'+esc(p.due)+'</strong> — '+esc(p.name)+'<br><span class="muted small">'+esc(comp(p.company).name)+' • hiện '+p.progress+'%</span></p>').join('');
+}
+function initials(n){return n.split(' ').slice(-2).map(x=>x[0]).join('').toUpperCase()}
+function renderPeople(){
+$('#companyGrid').innerHTML=companies.map(c=>'<article class="card"><div class="company-head"><div class="avatar">'+c.icon+'</div><div><h3 style="margin:0">'+esc(c.name)+'</h3><span class="pill info">'+c.code+'</span> <span class="pill gray">3 nhân sự mẫu</span></div></div><p class="muted">'+esc(c.field)+'</p>'+c.staff.map(s=>'<div class="staff"><div class="avatar">'+initials(s[0])+'</div><div><strong>'+esc(s[0])+'</strong><br><span class="muted small">'+esc(s[1])+'<br>📞 '+esc(s[2])+' • ✉️ '+esc(s[3])+'</span></div></div>').join('')+'</article>').join('');
+}
+function renderReports(){
+const open=issues.filter(i=>i[5]!=='Đã khắc phục').length,high=issues.filter(i=>i[2]==='Cao'&&i[5]!=='Đã khắc phục').length;
+$('#reportKpis').innerHTML=[['Thiếu sót mẫu',issues.length,'Toàn hệ thống'],['Đang khắc phục',open,'Cần theo dõi hạn'],['Mức độ cao',high,'Ưu tiên xử lý'],['Đã khắc phục',issues.length-open,'Trong dữ liệu mẫu']].map(k=>'<div class="card kpi"><div class="label">'+k[0]+'</div><div class="num">'+k[1]+'</div><div class="sub">'+k[2]+'</div></div>').join('');
+$('#issueBody').innerHTML=issues.map((i,idx)=>'<tr><td><strong>'+esc(i[0])+'</strong></td><td>'+esc(i[1])+'</td><td>'+pill(i[2])+'</td><td>'+esc(i[3])+'</td><td>'+esc(i[4])+'</td><td>'+pill(i[5])+'<br><button class="btn secondary small" style="margin-top:8px" type="button" data-issue="'+idx+'">'+(i[5]==='Đã khắc phục'?'Mở lại (demo)':'Đánh dấu đã khắc phục')+'</button></td></tr>').join('');
+}
+function renderTax(){$('#taxBody').innerHTML=taxes.map(t=>'<tr><td><strong>'+esc(t[0])+'</strong></td><td>'+esc(t[1])+'</td><td>'+esc(t[2])+'</td><td>'+esc(t[3])+'</td><td>'+pill(t[4])+'</td><td>'+esc(t[5])+'</td></tr>').join('')}
+function renderLaw(){const q=$('#lawSearch').value.toLowerCase();const list=laws.filter(l=>(l[0]+' '+l[1]+' '+l[2]).toLowerCase().includes(q));$('#lawGrid').innerHTML=list.length?list.map(l=>'<article class="card"><span class="pill info">'+esc(l[1])+'</span><h3 style="margin-top:12px">'+esc(l[0])+'</h3><p class="muted">'+esc(l[2])+'</p><p class="small">Trạng thái demo: <strong>cần rà soát văn bản hiện hành trước khi áp dụng</strong> • Nguồn kiểm tra: <a href="https://vbpl.vn" target="_blank" rel="noopener">vbpl.vn</a></p></article>').join(''):'<div class="card">Không tìm thấy nhóm quy định phù hợp.</div>'}
+function renderAll(){renderDashboard();renderProjects();renderProgress();renderPeople();renderReports();renderTax();renderLaw()}
+const titles={dashboard:['Bảng điều khiển tổng quan','Tổng hợp dự án, tiến độ, nhân sự và cảnh báo của toàn hệ thống 5 công ty con.'],projects:['Danh sách dự án','Công ty tổng giao dự án; từng công ty con tự triển khai theo chuyên môn và báo cáo về tổng.'],progress:['Tiến độ dự án','Theo dõi phần trăm hoàn thành, hạn mẫu và các dự án chậm để công ty tổng điều phối.'],people:['Công ty con & nhân sự','5 công ty con chuyên ngành, mỗi công ty 3 nhân sự mẫu trong bản demo.'],reports:['Báo cáo thiếu sót & khắc phục','Ghi nhận thiếu sót trong kinh doanh, biện pháp khắc phục, người phụ trách và hạn xử lý.'],tax:['Báo cáo thuế','Theo dõi mẫu các nghĩa vụ GTGT, TNDN, TNCN, quyết toán và hồ sơ thuế của từng công ty con.'],law:['Cập nhật quy định pháp luật','Nhóm quy định hiện hành cần rà soát cho xây dựng, đấu thầu, đất đai, môi trường, thủy sản và thuế.']};
+function showView(v){$$('.view').forEach(x=>x.classList.toggle('active',x.id==='view-'+v));$$('#mainNav button').forEach(b=>b.classList.toggle('active',b.dataset.view===v));$('#pageTitle').textContent=titles[v][0];$('#pageDesc').textContent=titles[v][1];$('#mainNav').classList.remove('open');window.scrollTo({top:0,behavior:'smooth'})}
+function openModal(title,html){$('#modalTitle').textContent=title;$('#modalBody').innerHTML=html;$('#modalBack').classList.add('open')}
+function closeModal(){$('#modalBack').classList.remove('open')}
+function openProject(id){const p=projects.find(x=>x.id===id);if(!p)return;const c=comp(p.company);openModal(p.name,'<p>'+pill(p.status)+' <span class="pill gray">'+p.id+' • '+c.code+'</span></p><p class="muted">'+esc(p.desc)+'</p><div class="grid cols2"><div class="card"><strong>Công ty con tự triển khai</strong><br>'+c.icon+' '+esc(c.name)+'<br><span class="muted small">'+esc(c.field)+'</span></div><div class="card"><strong>Thông tin mẫu</strong><br>📍 '+esc(p.place)+'<br>💰 Ngân sách mẫu: '+p.budget+' tỷ đồng<br>📅 Hạn mẫu: '+esc(p.due)+'<br>👤 Phụ trách: '+esc(p.manager)+'</div></div><h4>Cập nhật tiến độ (demo)</h4>'+bar(p.progress)+'<input id="progressRange" type="range" min="0" max="100" value="'+p.progress+'" style="width:100%" aria-label="Tiến độ phần trăm"><div class="row wrap"><span class="muted">Kéo thanh trượt rồi bấm lưu. Thay đổi chỉ ở phiên demo này.</span><button class="btn" id="saveProgress" type="button">Lưu tiến độ demo</button></div>');$('#saveProgress').onclick=()=>{p.progress=Number($('#progressRange').value);if(p.progress===100)p.status='Hoàn thành';else if(p.status==='Hoàn thành')p.status='Đang triển khai';renderAll();closeModal();toast('Đã cập nhật tiến độ demo cho '+p.id+' thành '+p.progress+'%.')}} 
+function openAssign(){openModal('Giao dự án mới (demo)','<p class="muted">Công ty tổng giao dự án cho một công ty con tự triển khai. Dự án tạo tại đây chỉ là dữ liệu mẫu trong phiên trình duyệt.</p><form class="form" id="assignForm"><div class="field full"><label for="fName">Tên dự án mẫu *</label><input id="fName" required placeholder="Ví dụ: Kênh tưới mẫu giai đoạn 2"></div><div class="field"><label for="fCompany">Công ty con nhận dự án</label><select id="fCompany">'+companies.map(c=>'<option value="'+c.id+'">'+esc(c.name)+'</option>').join('')+'</select></div><div class="field"><label for="fBudget">Ngân sách mẫu (tỷ đồng)</label><input id="fBudget" type="number" min="1" value="20"></div><div class="field"><label for="fPlace">Địa điểm mẫu</label><input id="fPlace" value="Địa điểm mẫu"></div><div class="field"><label for="fDue">Hạn hoàn thành mẫu</label><input id="fDue" value="31/12/2027"></div><div class="field full"><label for="fDesc">Mục tiêu công ty tổng giao</label><textarea id="fDesc" rows="3">Triển khai đúng tiến độ, báo cáo tuần, kiểm soát chất lượng — an toàn — hồ sơ pháp lý.</textarea></div><div class="field full"><button class="btn" type="submit">Giao dự án demo</button></div></form>');$('#assignForm').onsubmit=e=>{e.preventDefault();const c=comp($('#fCompany').value);const id='DA-'+String(projects.length+1).padStart(3,'0');projects.unshift({id,name:$('#fName').value.trim()+' (mẫu)',company:c.id,place:$('#fPlace').value,budget:Number($('#fBudget').value)||0,progress:0,status:'Chuẩn bị khởi động',due:$('#fDue').value,manager:c.staff[0][0],desc:$('#fDesc').value});renderAll();closeModal();showView('projects');toast('Đã giao dự án demo '+id+' cho '+c.name+'.')}} 
+$('#projectCompany').innerHTML='<option value="">Tất cả công ty con</option>'+companies.map(c=>'<option value="'+c.id+'">'+esc(c.name)+'</option>').join('');
+$$('#mainNav button').forEach(b=>b.onclick=()=>showView(b.dataset.view));
+$('#menuBtn').onclick=()=>$('#mainNav').classList.toggle('open');
+$('#assignBtn').onclick=openAssign;$('#modalClose').onclick=closeModal;
+$('#modalBack').addEventListener('click',e=>{if(e.target.id==='modalBack')closeModal()});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')closeModal()});
+['projectSearch','projectCompany','projectStatus'].forEach(id=>$('#'+id).addEventListener('input',renderProjects));
+$('#lawSearch').addEventListener('input',renderLaw);
+document.addEventListener('click',e=>{const g=e.target.closest('[data-goto]');if(g)showView(g.dataset.goto);const pr=e.target.closest('[data-project]');if(pr){e.preventDefault();openProject(pr.dataset.project)}const is=e.target.closest('[data-issue]');if(is){const i=issues[Number(is.dataset.issue)];i[5]=i[5]==='Đã khắc phục'?'Đang khắc phục':'Đã khắc phục';renderReports();renderDashboard();toast('Đã cập nhật trạng thái thiếu sót demo: '+i[5]+'.')}});
+renderAll();
+</script>
+</body>
+</html>
