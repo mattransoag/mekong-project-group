@@ -279,7 +279,7 @@ const ta=e.target.closest('[data-toggle-account]');if(ta){const a=accounts[Numbe
 const da=e.target.closest('[data-delete-account]');if(da){const a=accounts[Number(da.dataset.deleteAccount)];if(a.user===currentUser.user){toast('Không xóa tài khoản đang xem thử.');return}confirmModal('Xóa tài khoản demo','Xóa tài khoản '+a.user+' khỏi bản demo này?','Xóa tài khoản',()=>{accounts=accounts.filter(x=>x!==a);logAction('Xóa tài khoản '+a.user);renderAccounts();toast('Đã xóa tài khoản demo.')});return}
 });
 
-const saved=sessionStorage.getItem('mpg_demo_user');
+function switchRole(role){let a;if(role==='admin')a=accounts.find(x=>x.user==='tong');else if(role==='employee')a=accounts.find(x=>x.user==='nhanvien');else a=accounts.find(x=>x.role==='manager'&&x.company===$('#managerCompany').value)||accounts.find(x=>x.role==='manager');currentUser=a;dashCompany='';$$('[data-role-switch]').forEach(b=>b.classList.toggle('active',b.dataset.roleSwitch===role));$('#managerCompany').classList.toggle('hidden',role!=='manager');applyPermissions();renderAll();showView('dashboard');logAction('Chuyển vai trò xem thử: '+roleName[role]+(role==='manager'?' — '+comp(a.company).name:''));toast('Đang xem thử: '+roleName[role]+' — '+a.name+'.')} $$('[data-role-switch]').forEach(b=>b.onclick=()=>switchRole(b.dataset.roleSwitch)); $('#managerCompany').onchange=()=>{if(isManager())switchRole('manager')}; switchRole('admin'); const saved=null;
 if(saved&&accounts.some(a=>a.user===saved&&a.active)){const a=accounts.find(x=>x.user===saved);login(a.user,a.pass)}
 </script>
 </body></html>
