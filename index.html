@@ -58,6 +58,27 @@ body{background:#f6f3f1}
 .vtt-idea summary{cursor:pointer;padding:12px 15px;font-weight:700}
 .vtt-idea p{margin:0 16px 14px;font-size:.93rem;line-height:1.6}
 .vtt-idea b{color:#ffd18b}
+</style><style>
+.group3{border-bottom:1px solid #ffffff20;padding:3px 0}
+.group3 summary{font-size:.94rem;color:#f7e6d5;font-weight:700;padding:9px 5px;cursor:pointer}
+.group3:has(.active) summary{color:#ffc678}
+.group3[hidden]{display:none}
+.nav .group3 button{font-size:.9rem;padding:9px}
+.v3bar{display:flex;flex-wrap:wrap;align-items:center;gap:12px}
+.v3bar>div{margin-right:auto}.v3bar h3{margin:0}.v3bar input{max-width:100%;padding:10px;border:1px solid #d5c5bf;border-radius:8px}
+.grid3{display:grid;grid-template-columns:1.45fr 1fr;gap:14px;margin:16px 0}
+.grid3 section{background:#292324;border:1px solid #584541;border-radius:14px;padding:16px;min-width:0}
+.grid3 h4{margin:0;font-size:1.03rem;color:white}.grid3 small,#detail3{color:#d9cbc7;font-size:.82rem}
+.chart3{display:flex;gap:3px;margin-top:14px}
+.chart3 button{padding:0;flex:1;min-width:0;background:none;border:0;color:#ddd;font-size:.74rem;cursor:pointer}
+.chart3 span{display:flex;align-items:end;height:112px;justify-content:center;gap:2px;margin-bottom:6px;border-bottom:1px solid #816054;background:repeating-linear-gradient(0deg,transparent 0 27px,#ffffff10 27px 28px)}
+.chart3 i{width:34%;max-width:15px;background:#ffb952;border-radius:3px 3px 0 0}.chart3 i+i{background:#ee4558}
+.chart3 button:hover,.chart3 button:focus{background:#54403b}
+.legend3{color:#ffb952;font-size:.8rem;margin:8px 0}.legend3 b{color:#ff8490}
+.flags3{display:flex;gap:6px;flex-wrap:wrap}.flags3 button{background:#492931;color:#fff;border:1px solid #84434c;padding:6px 9px;font-size:.82rem;border-radius:7px;cursor:pointer}.flags3 b{color:#ffd490}
+.grid3 p{font-size:.9rem;margin:12px 0}
+@media(max-width:1050px){.grid3{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:760px){#mainNav.open{grid-template-columns:1fr;max-height:58vh;overflow:auto}.sidebar{max-height:86vh;overflow:auto}.grid3 section{padding:11px}.chart3{gap:1px}.v3bar input{width:100%}.view .card{min-width:0}.vtt-table{max-width:100%;overflow:auto}}
 </style></head><body>
 <section class="login-screen hidden" id="loginScreen" style="display:none" aria-hidden="true">
 <div class="login-wrap">
@@ -147,7 +168,7 @@ body{background:#f6f3f1}
 
 <section class="view" id="view-logs"><div class="row wrap" style="margin-bottom:14px"><p class="muted" style="margin:0">Nhật ký thao tác demo trong phiên trình duyệt này. Chỉ Ban Giám đốc xem được.</p><button class="btn secondary" id="clearLogsBtn" type="button">Xóa nhật ký demo</button></div><div class="card"><h3>Nhật ký thao tác</h3><div class="table-wrap"><table><thead><tr><th>Thời gian</th><th>Tài khoản</th><th>Vai trò</th><th>Thao tác</th></tr></thead><tbody id="logBody"></tbody></table></div></div></section>
 
-<footer class="footer">Công ty TNHH Vạn Trường Thịnh (bản demo) • Demo quản lý dự án &amp; phân quyền • Font Roboto • Dữ liệu mẫu — không phải thông tin doanh nghiệp thật.</footer>
+<footer class="footer">Công ty TNHH Vạn Trường Thịnh (bản demo) • ERP &amp; IOC 3.0 • Dữ liệu mẫu — không phải thông tin doanh nghiệp thật.</footer>
 </main></div>
 <div class="modal-back" id="modalBack" role="dialog" aria-modal="true" aria-labelledby="modalTitle"><div class="modal"><div class="row"><h3 id="modalTitle">Chi tiết</h3><button class="close" id="modalClose" type="button" aria-label="Đóng">×</button></div><div id="modalBody"></div></div></div>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
@@ -318,7 +339,7 @@ body{background:#f3f6f8;color:#203643}.sidebar{background:linear-gradient(165deg
 /* ERP/IOC V2: mô phỏng tại trình duyệt, không lưu hoặc truyền dữ liệu */
 (function(){
 'use strict';
-document.title='Công ty TNHH Vạn Trường Thịnh — ERP & IOC (Demo)';
+document.title='Công ty TNHH Vạn Trường Thịnh — ERP & IOC 3.0 (Demo)';
 const mod={
  gantt:['Biểu đồ Gantt','Tiến độ kế hoạch và thực hiện mẫu theo dự án.','📅'],
  finance:['Tài chính & công nợ','Theo dõi kế hoạch tài chính mẫu, không phải chứng từ kế toán.','💰'],
@@ -337,8 +358,8 @@ for(const [key,m] of Object.entries(mod)){
 }
 allowedViews.admin.push(...Object.keys(mod));allowedViews.manager.push(...Object.keys(mod));allowedViews.employee.push('gantt','docs','export');
 titles.dashboard=['Trung tâm điều hành IOC','Tổng quan hoạt động, tiến độ và các chỉ số điều hành trong phạm vi được giao.'];
-$('.sidebar .brand p').textContent='ERP • Trung tâm điều hành IOC';
-$('.eyebrow').textContent='VẠN TRƯỜNG THỊNH  /  ERP • IOC DEMO';
+$('.sidebar .brand p').textContent='ERP & IOC 3.0';
+$('.eyebrow').textContent='VẠN TRƯỜNG THỊNH  /  ERP & IOC 3.0 · DEMO';
 $('[data-role-switch="admin"]').textContent='👑 Ban lãnh đạo';
 const hero=document.createElement('div');hero.id='vttIoc';$('#view-dashboard').prepend(hero);
 const refDate=new Date(2026,11,19);
@@ -393,7 +414,7 @@ function renderIoc(){
  const gantt='<div class="ioc-axis"><span>'+dateText(new Date(min))+'</span><span>'+dateText(new Date(max))+'</span></div>'+dated.map(p=>{const a=Math.max(0,Math.min(100,(+startDate(p)-min)/span*100)),w=Math.max(1,Math.min(100-a,(+parseDue(p.due)-+startDate(p))/span*100));return '<button class="ioc-gantt-row" data-project="'+esc(p.id)+'" title="'+esc(p.name)+'"><span>'+esc(p.id)+'</span><div class="ioc-gantt-track"><i style="left:'+a+'%;width:'+w+'%;background:'+colors[health(p).key]+'55"><b style="width:'+Math.max(0,Math.min(100,p.progress))+'%;background:'+colors[health(p).key]+'"></b></i></div><b>'+p.progress+'%</b></button>'}).join('')+'<button class="ioc-link" data-goto="gantt">Mở lịch Gantt chi tiết →</button>';
  const hr=isEmployee()?'':card('Nhân sự theo bộ phận','Nhân sự mẫu trong phạm vi quản lý',cs.map(c=>barRow(c.name.replace('Vạn Trường Thịnh ',''),c.staff.length,Math.max(1,...cs.map(x=>x.staff.length)),'#53a5ff',c.staff.length+' người','data-goto="people"')).join('')+'<div class="ioc-foot">Công việc chưa xong: <b>'+open+'</b> · Chờ duyệt: <b>'+pending+'</b></div>');
  const alerts=ps.filter(p=>['red','yellow'].includes(health(p).key)).map(p=>'<button class="ioc-alert" data-project="'+esc(p.id)+'"><i style="background:'+colors[health(p).key]+'"></i><span><b>'+esc(p.name)+'</b><small>'+esc(health(p).label)+' · Hạn '+esc(p.due)+'</small></span><strong>'+p.progress+'%</strong></button>').join('')||'<p class="ioc-sub">Không có cảnh báo trong bộ lọc.</p>';
- hero.innerHTML='<div class="ioc-shell"><div class="ioc-heading"><div><div class="ioc-eyebrow">VẠN TRƯỜNG THỊNH / IOC · DỮ LIỆU MẪU</div><h3>Trung tâm điều hành Vạn Trường Thịnh</h3><p>'+esc(isAdmin()?'Ban Giám đốc · 4 phòng · 5 nhóm chuyên môn thuộc Phòng Kỹ thuật – Quản lý dự án':isManager()?comp(currentUser.company).name:'Nhân viên · Dự án được giao')+'</p></div><button class="ioc-link" id="iocFullscreen">⛶ Toàn màn hình</button></div><details class="vtt-idea"><summary>Ý tưởng kinh doanh · Thực phẩm đông lạnh</summary><p><b>Khách hàng dự kiến</b> — Nhà hàng, bếp ăn và cửa hàng thực phẩm tại địa phương.</p><p><b>Thử bán theo đơn đặt trước</b> — Khảo sát nhu cầu tôm, cá phi lê và rau củ đông lạnh. Chọn nhà cung cấp có hồ sơ nguồn gốc, thuê kho lạnh và giao hàng theo tuyến.</p><p><b>Đánh giá trước khi mở rộng</b> — Theo dõi tỷ lệ đặt lại, hao hụt và lãi từng đơn sau chi phí bảo quản, vận chuyển.</p></details><details class="vtt-idea"><summary>Ý tưởng kinh doanh · Chế biến thực phẩm</summary><p><b>Sản phẩm thử nghiệm</b> — Tận dụng nguồn cá và rau củ địa phương để làm chả cá và cá phi lê ướp sẵn. Đóng gói theo khẩu phần gia đình hoặc theo yêu cầu của bếp ăn.</p><p><b>Cách thử thị trường</b> — Hợp tác với cơ sở chế biến đủ điều kiện, làm lô nhỏ theo đơn đặt trước. Mời cửa hàng thực phẩm và bếp ăn đánh giá hương vị, quy cách đóng gói và giá bán.</p><p><b>Tiêu chí mở rộng</b> — So sánh lãi trên mỗi kg cá nguyên liệu khi chế biến với khi bán đông lạnh, sau khi trừ hao hụt, gia vị, nhân công, bao bì và vận chuyển. Theo dõi thêm tỷ lệ khách đặt lại.</p></details><div class="ioc-filters"><label>Bộ phận <select id="iocCompany"><option value="">Tất cả trong phạm vi</option>'+visibleCompanies().map(c=>'<option value="'+esc(c.id)+'" '+(dashCompany===c.id?'selected':'')+'>'+esc(c.name)+'</option>').join('')+'</select></label><label>Trạng thái <select id="iocStatus"><option value="">Tất cả</option>'+statuses.map(([k,n])=>'<option value="'+k+'" '+(iocStatus===k?'selected':'')+'>'+n+'</option>').join('')+'</select></label><button class="ioc-link" data-goto="export">Báo cáo →</button></div><div class="ioc-metrics">'+metric('Dự án',ps.length,'projects')+metric('Tiến độ bình quân',avg+'%','progress')+metric('Chậm tiến độ',count('red'),'progress')+(s?metric('Doanh thu mẫu',money(s.revenue),'finance')+metric('Chênh lệch thu - chi',money(s.revenue-s.cost),'finance')+metric('Chờ phê duyệt',pending,'approvals'):metric('Việc chưa hoàn thành',open,'projects'))+'</div><div class="ioc-grid">'+card('Trạng thái dự án','Chọn trạng thái để lọc biểu đồ',statusChart)+finance+card('Tiến độ từng dự án','Chọn thanh để mở hồ sơ dự án',progress)+card('Gantt tổng quan','Ngày bắt đầu giả định · Thanh đậm: % thực hiện',gantt)+hr+card('Cảnh báo điều hành','Ưu tiên dự án chậm hoặc sắp đến hạn',alerts)+'</div></div><div class="vtt-actions">'+btn('goto','Lịch Gantt','gantt')+(!isEmployee()?btn('goto','Tài chính','finance')+btn('goto','Giao việc','hr')+btn('goto','Phê duyệt','approvals'):'')+btn('goto','Hồ sơ','docs')+btn('goto','Xuất báo cáo','export')+'</div>';
+ hero.innerHTML='<div class="ioc-shell"><div class="ioc-heading"><div><div class="ioc-eyebrow">VẠN TRƯỜNG THỊNH / IOC · DỮ LIỆU MẪU</div><h3>Trung tâm điều hành Vạn Trường Thịnh</h3><p>'+esc(isAdmin()?'Ban Giám đốc · 4 phòng · 5 nhóm chuyên môn thuộc Phòng Kỹ thuật – Quản lý dự án':isManager()?comp(currentUser.company).name:'Nhân viên · Dự án được giao')+'</p></div><button class="ioc-link" id="iocFullscreen">⛶ Toàn màn hình</button></div><details class="vtt-idea"><summary>Ý tưởng kinh doanh · Thực phẩm đông lạnh</summary><p><b>Khách hàng dự kiến</b> — Nhà hàng, bếp ăn và cửa hàng thực phẩm tại địa phương.</p><p><b>Thử bán theo đơn đặt trước</b> — Khảo sát nhu cầu tôm, cá phi lê và rau củ đông lạnh. Chọn nhà cung cấp có hồ sơ nguồn gốc, thuê kho lạnh và giao hàng theo tuyến.</p><p><b>Đánh giá trước khi mở rộng</b> — Theo dõi tỷ lệ đặt lại, hao hụt và lãi từng đơn sau chi phí bảo quản, vận chuyển.</p></details><details class="vtt-idea"><summary>Ý tưởng kinh doanh · Chế biến thực phẩm</summary><p><b>Sản phẩm thử nghiệm</b> — Tận dụng nguồn cá và rau củ địa phương để làm chả cá và cá phi lê ướp sẵn. Đóng gói theo khẩu phần gia đình hoặc theo yêu cầu của bếp ăn.</p><p><b>Cách thử thị trường</b> — Hợp tác với cơ sở chế biến đủ điều kiện, làm lô nhỏ theo đơn đặt trước. Mời cửa hàng thực phẩm và bếp ăn đánh giá hương vị, quy cách đóng gói và giá bán.</p><p><b>Tiêu chí mở rộng</b> — So sánh lãi trên mỗi kg cá nguyên liệu khi chế biến với khi bán đông lạnh, sau khi trừ hao hụt, gia vị, nhân công, bao bì và vận chuyển. Theo dõi thêm tỷ lệ khách đặt lại.</p></details><div class="ioc-filters"><label>Bộ phận <select id="iocCompany"><option value="">Tất cả trong phạm vi</option>'+visibleCompanies().map(c=>'<option value="'+esc(c.id)+'" '+(dashCompany===c.id?'selected':'')+'>'+esc(c.name)+'</option>').join('')+'</select></label><label>Trạng thái <select id="iocStatus"><option value="">Tất cả</option>'+statuses.map(([k,n])=>'<option value="'+k+'" '+(iocStatus===k?'selected':'')+'>'+n+'</option>').join('')+'</select></label><button class="ioc-link" data-goto="export">Báo cáo →</button></div><div class="ioc-metrics">'+metric('Dự án',ps.length,'projects')+metric('Tiến độ bình quân',avg+'%','progress')+metric('Chậm tiến độ',count('red'),'progress')+(s?metric('Doanh thu mẫu',money(s.revenue),'finance')+metric('Chênh lệch thu - chi',money(s.revenue-s.cost),'finance')+metric('Chờ phê duyệt',pending,'approvals'):metric('Việc chưa hoàn thành',open,'projects'))+'</div>'+pulse3(ps,s,pending)+'<div class="ioc-grid">'+card('Trạng thái dự án','Chọn trạng thái để lọc biểu đồ',statusChart)+finance+card('Tiến độ từng dự án','Chọn thanh để mở hồ sơ dự án',progress)+card('Gantt tổng quan','Ngày bắt đầu giả định · Thanh đậm: % thực hiện',gantt)+hr+card('Cảnh báo điều hành','Ưu tiên dự án chậm hoặc sắp đến hạn',alerts)+'</div></div><div class="vtt-actions">'+btn('goto','Lịch Gantt','gantt')+(!isEmployee()?btn('goto','Tài chính','finance')+btn('goto','Giao việc','hr')+btn('goto','Phê duyệt','approvals'):'')+btn('goto','Hồ sơ','docs')+btn('goto','Xuất báo cáo','export')+'</div>';
  $('#iocCompany').onchange=e=>{dashCompany=e.target.value;renderDashboard()};
  $('#iocStatus').onchange=e=>{iocStatus=e.target.value;renderIoc()};
  hero.querySelectorAll('[data-ioc-status]').forEach(b=>b.onclick=()=>{iocStatus=iocStatus===b.dataset.iocStatus?'':b.dataset.iocStatus;renderIoc()});
@@ -444,7 +465,7 @@ function renderReportBody(){
 }
 function renderExport(){
  const saved=$('#vttReportCompany')?.value||'';
- $('#view-export').innerHTML='<div class="vtt-print">VẠN TRƯỜNG THỊNH · BÁO CÁO DEMO</div><div class="card"><h3>Báo cáo điều hành mẫu</h3>'+note('Dữ liệu tổng hợp từ phiên demo hiện tại; không phải báo cáo tài chính hoặc chứng từ chính thức.')+'<div class="vtt-actions"><select id="vttReportCompany" aria-label="Bộ phận báo cáo" style="padding:8px;border:1px solid var(--line);border-radius:8px"><option value="">Tất cả trong phạm vi</option>'+visibleCompanies().map(c=>'<option value="'+esc(c.id)+'">'+esc(c.name)+'</option>').join('')+'</select>'+btn('csv','Xuất CSV (Excel)','','')+btn('print','In / Lưu PDF')+'</div><div id="vttReportBody"></div></div>';
+ $('#view-export').innerHTML='<div class="vtt-print">VẠN TRƯỜNG THỊNH · BÁO CÁO DEMO</div><div class="card"><h3>Báo cáo điều hành mẫu</h3>'+note('Dữ liệu tổng hợp từ phiên demo hiện tại; không phải báo cáo tài chính hoặc chứng từ chính thức.')+'<div class="vtt-actions"><select id="vttReportCompany" aria-label="Bộ phận báo cáo" style="padding:8px;border:1px solid var(--line);border-radius:8px"><option value="">Tất cả trong phạm vi</option>'+visibleCompanies().map(c=>'<option value="'+esc(c.id)+'">'+esc(c.name)+'</option>').join('')+'</select>'+btn('csv','Xuất CSV (Excel)','','')+'<button type="button" class="btn secondary small" data-office3="docx">Xuất Word</button><button type="button" class="btn secondary small" data-office3="xlsx">Xuất Excel</button>'+btn('print','In / Lưu PDF')+'</div><div id="vttReportBody"></div></div>';
  if([...$('#vttReportCompany').options].some(o=>o.value===saved))$('#vttReportCompany').value=saved;
  $('#vttReportCompany').onchange=renderReportBody;renderReportBody();
 }
@@ -478,6 +499,149 @@ document.addEventListener('click',e=>{
  if(act==='csv'){const rows=[['Mã','Dự án','Bộ phận','Tiến độ (%)','Hạn','Tình trạng',...(!isEmployee()?['Ngân sách (tỷ)','Doanh thu (tỷ)','Chi phí (tỷ)']:[])],...reportPS().map(p=>[p.id,p.name,comp(p.company).name,p.progress,p.due,health(p).label,...(!isEmployee()?[p.budget,fin(p).revenue,fin(p).cost]:[])])];saveFile('VTT-bao-cao-demo.csv','\ufeff'+rows.map(r=>r.map(csvValue).join(',')).join('\r\n'),'text/csv;charset=utf-8');toast('Đã tạo CSV báo cáo demo');return}
  if(act==='print'){window.print();return}
 });
+
+// ERP 3.0 — records live only in this demo session
+const work3={
+ crm:['Khách hàng & đối tác','🤝','Tên liên hệ|Nhóm:Khách hàng,Nhà cung cấp,Đối tác|Kênh liên hệ|Việc tiếp theo|Ngày hẹn@',[
+ ['sales','Bếp ăn A','Khách hàng','Email mẫu','Gửi báo giá cá phi lê','2026-12-23'],['agri','Hợp tác xã B','Nhà cung cấp','Điện thoại mẫu','Xác nhận lịch giao','2026-12-24']]],
+ orders:['Báo giá & bán hàng','🛒','Mã đơn|Khách hàng|Mặt hàng|Số lượng#|Đơn giá (nghìn đồng)#|Trạng thái:Báo giá,Đã xác nhận,Đã giao,Đã hủy',[
+ ['sales','BG-01','Bếp ăn A','Cá phi lê (kg)',120,95,'Báo giá'],['sales','DH-02','Cửa hàng C','Chả cá (kg)',80,110,'Đã giao']]],
+ deals:['Hợp đồng','📄','Số hợp đồng|Đối tác|Giá trị (triệu)#|Đã thu (triệu)#|Hạn thanh toán@|Ngày kết thúc@',[
+ ['infra','HĐ-01','Chủ đầu tư A',820,510,'2026-12-26','2027-03-31'],['design','HĐ-02','Đối tác B',320,120,'2026-12-15','2027-01-20']]],
+ stock:['Kho vật tư & thiết bị','📦','Vật tư|Đơn vị tính|Tồn đầu#|Nhập#|Xuất#|Mức tối thiểu#',[
+ ['infra','Xi măng','bao',180,60,210,50],['agri','Ống tưới','m',460,120,150,100],['super','Máy đo','chiếc',6,2,3,2]]],
+ cold:['Kho lạnh & lô hàng','❄️','Mã lô|Sản phẩm|Khối lượng (kg)#|Nhiệt độ (°C)~|Ngưỡng trên (°C)~|Hạn sử dụng@',[
+ ['sales','KL-01','Cá phi lê',240,-19,-18,'2027-02-18'],['aqua','KL-02','Tôm',90,-16,-18,'2026-12-28']]],
+ batch:['Chế biến & giá thành','🏭','Mã mẻ|Thành phẩm|Đầu vào (kg)#|Thành phẩm (kg)#|Nguyên liệu (nghìn)#|Chi phí khác (nghìn)#|Công đoạn:Sơ chế,Chế biến,Đóng gói,Hoàn tất',[
+ ['sales','ME-01','Chả cá',100,80,5600,960,'Hoàn tất'],['aqua','ME-02','Cá ướp sẵn',75,62,3800,650,'Đóng gói']]],
+ fleet:['Xe & bảo dưỡng','🚚','Mã xe|Tuyến đường|Ngày chạy@|Quãng đường (km)#|Nhiên liệu (lít)#|Bảo dưỡng tiếp@',[
+ ['infra','XE-01','Kho → công trường','2026-12-21',140,18,'2026-12-25'],['sales','XE-02','Kho lạnh → điểm bán','2026-12-22',80,9,'2027-02-01']]],
+ payroll:['Chấm công & lương','🗓️','Nhân sự|Tháng|Ngày công#|Đơn giá ngày (nghìn)#|Ngày nghỉ phép#|KPI (%)#|Nghỉ phép:Không yêu cầu,Chờ duyệt,Đã duyệt,Từ chối',companies.flatMap(c=>c.staff.map((a,i)=>[c.id,a[0],'12/2026',18+i,450+i*25,i===1?1:0,85+i*5,i===1?'Chờ duyệt':'Không yêu cầu']))],
+ fieldlog:['Nhật ký công trình','🏗️','Dự án|Ngày ghi@|Hạng mục|Khối lượng thực hiện|Nghiệm thu:Chưa kiểm tra,Đạt,Cần sửa|Ảnh hiện trường!',projects.slice(0,4).map(p=>[p.company,p.id,'2026-12-20',p.name,'1 đợt kiểm tra','Chưa kiểm tra',''])]
+};
+const ref3='2026-12-21',num3=n=>Number(n).toLocaleString('vi-VN',{maximumFractionDigits:2});
+const rows3=k=>work3[k][3].filter(r=>!isEmployee()&&scopeCompany(r[0]));
+function calc3(k,r){
+ const [,a,b,c,d,e,f,g]=r,deadline=x=>x<ref3?'Quá hạn':x<='2026-12-28'?'Trong 7 ngày':'Còn hạn';
+ switch(k){
+ case 'crm':return deadline(e);
+ case 'orders':return num3(d*e)+' nghìn';
+ case 'deals':return (c===d?'Đã thu đủ':num3(c-d)+' triệu · '+deadline(e))+(f<='2026-12-28'?' · Kết thúc: '+deadline(f):'');
+ case 'stock':return num3(c+d-e)+' '+b+(c+d-e<f?' · Dưới định mức':'');
+ case 'cold':return (d>e?'Vượt ngưỡng · ':'')+deadline(f);
+ case 'batch':return d?num3((e+f)/d)+' nghìn/kg · '+num3(100*d/c)+'% thu hồi':'Chưa có đầu ra';
+ case 'fleet':return num3(100*e/d)+' lít/100 km · '+deadline(f);
+ case 'payroll':return num3(c*d)+' nghìn';
+ 
+ default:return e;
+ }}
+const labels3={crm:'Lịch hẹn',orders:'Thành tiền',deals:'Còn thu',stock:'Tồn cuối',cold:'Cảnh báo',batch:'Giá thành',fleet:'Tiêu hao và lịch bảo dưỡng',payroll:'Lương ngày công',fieldlog:'Kết quả'};
+const warn3=x=>/Quá hạn|Dưới định mức|Vượt ngưỡng|Cần sửa|Trong 7 ngày/.test(x);
+const clean3=f=>f.split(':')[0].replace(/[#@~!]$/,'');
+function draw3(k){
+ const [title,icon,schema,all]=work3[k], fields=schema.split('|'),list=rows3(k),target=$('#view-'+k);
+ if(isEmployee()){target.innerHTML='';return}
+ const total=list.reduce((v,r)=>v+(k==='orders'&&r[6]==='Đã giao'?r[4]*r[5]:k==='deals'?r[3]-r[4]:k==='payroll'?r[3]*r[4]:0),0);
+ const extra=k==='orders'?'Đã giao':k==='deals'?'Còn phải thu':k==='payroll'?'Tổng lương ngày công':'';
+ target.innerHTML='<div class="card"><div class="v3bar"><div><h3>'+title+' · '+list.length+'</h3><span class="muted">'+(extra?extra+' · '+num3(total)+(k==='deals'?' triệu':' nghìn')+' đồng':'Mốc theo dõi mẫu 21/12/2026')+'</span></div><input type="search" placeholder="Tìm trong bảng…" aria-label="Tìm trong bảng"><button class="btn" data-new3="'+k+'">＋ Thêm mới</button></div><p class="muted small">Dữ liệu minh họa trong phiên, đặt lại khi tải trang. '+(k==='cold'?'Ngưỡng theo từng lô là thông số giả lập.':k==='stock'?'Cập nhật số nhập và xuất lũy kế của từng vật tư.':k==='payroll'?'Lương tạm tính theo ngày công, chưa tính phụ cấp và khấu trừ.':'Sổ theo dõi riêng, chưa hạch toán vào tài chính dự án.')+'</p>'+
+ table(['Bộ phận',...fields.map(clean3),labels3[k],'Thao tác'],list.map(r=>{
+ const result=calc3(k,r);
+ return '<tr><td>'+esc(comp(r[0]).name)+'</td>'+r.slice(1).map((v,i)=>'<td>'+(fields[i].endsWith('!')?(v?'<a href="'+esc(v)+'" target="_blank" rel="noopener noreferrer">Xem ảnh</a>':'—'):esc(typeof v==='number'?num3(v):v))+'</td>').join('')+'<td><strong style="color:'+(warn3(result)?'#ac172c':'#513326')+'">'+esc(result)+'</strong></td><td><button class="btn secondary small" data-edit3="'+k+':'+all.indexOf(r)+'">Sửa</button></td></tr>'}).join(''))+'</div>';
+ target.querySelector('input').oninput=e=>target.querySelectorAll('tbody tr').forEach(tr=>tr.hidden=!tr.textContent.toLowerCase().includes(e.target.value.trim().toLowerCase()));
+}
+
+function edit3(k,i){
+ const [title,icon,schema,all]=work3[k],old=all[i],fields=schema.split('|');
+ if(isEmployee()||(old&&!scopeCompany(old[0])))return;
+ const unit=old?.[0]||visibleCompanies()[0].id;
+ const options=(values,v)=>values.map(x=>'<option '+(x===v?'selected':'')+'>'+esc(x)+'</option>').join('');
+ form(title,'<label class="field full">Bộ phận<select id="unit3">'+visibleCompanies().map(c=>'<option value="'+c.id+'" '+(c.id===unit?'selected':'')+'>'+esc(c.name)+'</option>').join('')+'</select></label>'+fields.map((f,j)=>{
+ const v=old?.[j+1]??'',id=' id="val3'+j+'" ',n=/[#~]$/.test(f),l=clean3(f);
+ const choices=f.includes(':')?f.split(':')[1].split(','):null;
+ return '<label class="field">'+l+(choices?'<select'+id+'>'+options(choices,v)+'</select>':(k==='fieldlog'||k==='payroll')&&!j?'<select required'+id+'></select>':'<input '+id+(f.endsWith('!')?'type="url" placeholder="https://… (tùy chọn)"':'required '+(n?'type="number" step="any" '+(f.endsWith('#')?'min="0"':''):f.endsWith('@')?'type="date"':'maxlength="180"'))+' value="'+esc(v)+'">')+'</label>'}).join('')+'<div class="field full" style="color:#ad1024" role="alert" id="err3"></div>',()=>{
+ const r=[$('#unit3').value,...fields.map((f,j)=>/[#~]$/.test(f)?Number($('#val3'+j).value):$('#val3'+j).value.trim())];
+ const fail=m=>$('#err3').textContent=m;
+ if(!scopeCompany(r[0])||r.slice(1).some((v,j)=>v===''&&!fields[j].endsWith('!')))return fail('Vui lòng nhập đủ thông tin.');
+ if(k==='stock'&&r[5]>r[3]+r[4])return fail('Số xuất vượt lượng có trong kho.');
+ if(k==='batch'&&(!r[3]||r[4]>r[3]))return fail('Kiểm tra tổng đầu vào và khối lượng thành phẩm.');
+ if(k==='fleet'&&!r[4])return fail('Quãng đường phải lớn hơn 0.');
+ if(k==='deals'&&r[4]>r[3])return fail('Số đã thu vượt giá trị hợp đồng.');
+ if(k==='payroll'&&(r[3]+r[5]>31||r[6]>100))return fail('Kiểm tra ngày công, ngày phép và KPI.');
+ if(k==='fieldlog'&&r[6]&&!/^https:\/\//i.test(r[6]))return fail('Chỉ nhận đường dẫn HTTPS.');
+ if(!['fieldlog','crm','fleet'].includes(k)&&all.some(x=>x!==old&&x[0]===r[0]&&x[1].toLowerCase()===r[1].toLowerCase()&&(k!=='payroll'||x[2]===r[2])))return fail('Đã có bản ghi này trong bộ phận. Hãy sửa dòng hiện có.');
+ if(old)all[i]=r;else all.push(r);draw3(k);done('Đã lưu mẫu · '+title)
+ });
+ if(['fieldlog','payroll'].includes(k)){
+ const u=$('#unit3'),v=$('#val30');
+ u.onchange=()=>{const arr=k==='payroll'?comp(u.value).staff.map(a=>a[0]):visibleProjects().filter(p=>p.company===u.value).map(p=>p.id);v.innerHTML=options(arr,old?.[1]);$('#err3').textContent=arr.length?'':'Bộ phận chưa có '+(k==='payroll'?'nhân sự.':'dự án.')};u.onchange()
+ }
+}
+function pulse3(ps,s,pending){
+ if(!s)return '';
+ const series=[5,6,8,7,8,9,8,9,10,9,10,11],cost=[6,7,7,8,9,7,9,8,9,10,9,11];
+ const peak=Math.max(s.revenue,s.cost,1)*.11;
+ const bars=series.map((q,i)=>{const a=s.revenue*q/100,b=s.cost*cost[i]/100;return '<button type="button" data-month3="'+(i+1)+'" aria-label="Tháng '+(i+1)+'" data-detail3="Tháng '+(i+1)+' · Doanh thu '+money(a)+' · Chi phí '+money(b)+' · Chênh lệch '+money(a-b)+'"><span><i style="height:'+100*a/peak+'%"></i><i style="height:'+100*b/peak+'%"></i></span>'+(i+1)+'</button>'}).join('');
+ const flags=Object.keys(work3).map(k=>[k,rows3(k).filter(r=>(!dashCompany||r[0]===dashCompany)&&warn3(calc3(k,r))).length]).filter(x=>x[1]);
+ const gap=s.paid-s.supplier;
+ const scope3=visibleCompanies().filter(c=>ps.some(p=>p.company===c.id));
+ const margins=scope3.map(c=>{const a=summary(ps.filter(p=>p.company===c.id));return '<tr><td>'+esc(c.name)+'</td><td>'+money(a.revenue)+'</td><td>'+money(a.cost)+'</td><td>'+money(a.revenue-a.cost)+'</td></tr>'}).join('');
+ return '<div class="grid3"><section><h4>Doanh thu và chi phí · 12 tháng</h4><small>Phân bổ giả lập từ dự án đang lọc · tỷ đồng</small><div class="chart3">'+bars+'</div><div class="legend3">● Doanh thu　<b>● Chi phí</b></div><div id="detail3" aria-live="polite">Chọn tháng để xem số liệu</div></section><section><h4>Ưu tiên xử lý</h4><small>Quy tắc mẫu · 21/12/2026 · Theo bộ phận</small><p>Dòng tiền ròng dự án <strong>'+money(gap)+'</strong></p><div class="flags3">'+[['approvals',pending],['progress',ps.filter(p=>health(p).key==='red').length],...flags].filter(x=>x[1]).map(([key,n])=>'<button data-route3="'+key+'">'+(key==='approvals'?'Chờ duyệt':key==='progress'?'Dự án chậm':work3[key][0])+' <b>'+n+'</b></button>').join('')+'</div><p>'+(gap<0?'Rà soát khoản phải thu trước khi chi thêm.':pending?'Kiểm tra hồ sơ đang chờ phê duyệt.':'Theo dõi mốc giao hàng và nghiệm thu.')+'</p></section></div><details class="vtt-idea"><summary>Hiệu quả từng bộ phận · '+scope3.length+' nhóm có dự án</summary><p>Chênh lệch doanh thu và chi phí dự án, chưa trừ thuế và chi phí chung.</p><div style="color:#352524;background:white">'+table(['Bộ phận','Doanh thu','Chi phí','Chênh lệch'],margins)+'</div></details>'
+}
+const groups3=[
+ ['Điều hành',['dashboard']],['Quản trị doanh nghiệp',['people','deals','fleet']],['Kinh doanh',['crm','orders']],['Dự án – Công trình',['projects','gantt','progress','fieldlog']],['Kho – Sản xuất',['stock','cold','batch']],['Tài chính – Kế toán',['finance','tax']],['Nhân sự – Tiền lương',['hr','payroll']],['Văn bản – Phê duyệt',['docs','approvals','law']],['Báo cáo – Phân tích',['reports','export']],['Hệ thống',['accounts','logs']]];
+for(const [k,[name,icon]] of Object.entries(work3)){
+ titles[k]=[name,'Dữ liệu mẫu trong phạm vi phụ trách · Chỉ sử dụng thông tin giả lập.'];
+ allowedViews.admin.push(k);allowedViews.manager.push(k);
+ const el=document.createElement('section');el.className='view';el.id='view-'+k;footer?footer.before(el):$('.main').append(el);
+ const b=document.createElement('button');b.type='button';b.dataset.view=k;b.textContent=icon+' '+name;b.onclick=()=>showView(k);nav.append(b)
+}
+groups3.forEach(([name,keys],i)=>{
+ const box=document.createElement('details');box.className='group3';box.open=i===0||i===2||i===4;
+ box.innerHTML='<summary>'+name+'</summary>';keys.forEach(k=>box.append(nav.querySelector('[data-view="'+k+'"]')));nav.append(box)
+});
+const perm3=applyPermissions,go3=showView;
+applyPermissions=function(){perm3();nav.querySelectorAll('details').forEach(d=>d.hidden=!d.querySelector('button:not(.hidden)'));for(const k in work3)$('#view-'+k).innerHTML=''};
+showView=function(k){go3(k);const active=nav.querySelector('button.active');if(active){active.parentElement.open=true;if(work3[active.dataset.view])draw3(active.dataset.view)}};
+document.addEventListener('click',e=>{
+ const b=e.target.closest('button');if(!b)return;
+ const d=b.dataset;
+ if(d.month3)$('#detail3').textContent=d.detail3;
+ if(d.route3)showView(d.route3);
+ if(d.new3)edit3(d.new3,-1);
+ if(d.edit3){const [key,index]=d.edit3.split(':');edit3(key,+index)}
+ if(d.office3)office3(d.office3)
+});
+
+// Minimal OOXML package, UTF-8, stored ZIP entries
+function pack3(files){
+ const u=(...a)=>new Uint8Array(a.flatMap(n=>[n&255,n>>>8&255])),w=n=>u(n,n>>>16);
+ const parts=[],dir=[];let offset=0;
+ for(const [name,str] of Object.entries(files)){
+ const data=new TextEncoder().encode(str),path=new TextEncoder().encode(name);
+ let crc=-1;for(const byte of data){crc^=byte;for(let j=0;j<8;j++)crc=(crc>>>1)^((crc&1)?0xedb88320:0)}crc=~crc;
+ const core=[u(20,0,0,0,33),w(crc),w(data.length),w(data.length),u(path.length,0)];
+ parts.push(w(0x04034b50),...core,path,data);
+ dir.push(w(0x02014b50),u(20),...core,u(0,0,0),w(0),w(offset),path);offset+=30+path.length+data.length
+ }
+ const count=Object.keys(files).length;
+ return new Blob([...parts,...dir,w(0x06054b50),u(0,0,count,count),w(dir.reduce((a,x)=>a+x.length,0)),w(offset),u(0)])
+}
+function office3(ext){
+ const word=ext==='docx',path=word?'word/document.xml':'xl/workbook.xml',root='http://schemas.openxmlformats.org/',rel=root+'officeDocument/2006/relationships',main=root+'spreadsheetml/2006/main',mime='application/vnd.openxmlformats-officedocument.'+(word?'wordprocessingml.document':'spreadsheetml.sheet');
+ const link=(type,url)=>'<Relationships xmlns="'+root+'package/2006/relationships"><Relationship Id="rId1" Type="'+rel+'/'+type+'" Target="'+url+'"/></Relationships>';
+ const files={'_rels/.rels':link('officeDocument',path),'[Content_Types].xml':'<Types xmlns="'+root+'package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Override PartName="/'+path+'" ContentType="'+mime+'.main+xml"/>'+(word?'':'<Override PartName="/xl/worksheets/sheet1.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.worksheet+xml"/>')+'</Types>'};
+ const ps=reportPS(),rows=[['Mã','Dự án','Bộ phận','Tiến độ (%)','Hạn','Trạng thái',...isEmployee()?[]:['Ngân sách (tỷ)','Doanh thu (tỷ)','Chi phí (tỷ)']],...ps.map(p=>[p.id,p.name,comp(p.company).name,p.progress,p.due,health(p).label,...isEmployee()?[]:[+p.budget,round(fin(p).revenue),round(fin(p).cost)]])];
+ const title='VẠN TRƯỜNG THỊNH · BÁO CÁO ĐIỀU HÀNH 3.0 · DỮ LIỆU MẪU',scope=$('#vttReportCompany').selectedOptions[0].textContent+' · '+ps.length+' dự án';
+ if(word){
+ const para=(v,b=false)=>'<w:p><w:r>'+(b?'<w:rPr><w:b/><w:color w:val="95162A"/><w:sz w:val="25"/></w:rPr>':'')+'<w:t>'+esc(v)+'</w:t></w:r></w:p>';
+ files[path]='<w:document xmlns:w="'+root+'wordprocessingml/2006/main"><w:body>'+para(title,true)+para(scope)+rows.slice(1).map(r=>para(r[0]+' · '+r[1],true)+para(r.slice(2).map((v,j)=>rows[0][j+2]+' '+v).join('  |  '))).join('')+'<w:sectPr><w:pgSz w:w="11906" w:h="16838"/></w:sectPr></w:body></w:document>'
+ }else{
+ files[path]='<workbook xmlns="'+main+'" xmlns:r="'+rel+'"><sheets><sheet name="Điều hành" sheetId="1" r:id="rId1"/></sheets></workbook>';
+ files['xl/_rels/workbook.xml.rels']=link('worksheet','worksheets/sheet1.xml');
+ files['xl/worksheets/sheet1.xml']='<worksheet xmlns="'+main+'"><cols><col min="1" max="1" width="16" customWidth="1"/><col min="2" max="2" width="60" customWidth="1"/><col min="3" max="9" width="28" customWidth="1"/></cols><sheetData>'+[[title],[scope],...rows].map((r,i)=>'<row r="'+(i+1)+'">'+r.map((v,j)=>'<c r="'+String.fromCharCode(65+j)+(i+1)+'" '+(typeof v==='number'?'t="n"><v>'+v+'</v>':'t="inlineStr"><is><t>'+esc(v)+'</t></is>')+'</c>').join('')+'</row>').join('')+'</sheetData></worksheet>'
+ }
+ saveFile('VTT-3.0-demo.'+ext,pack3(files),mime)
+}
 applyPermissions();renderAll();showView('dashboard');
 })();
 
